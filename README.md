@@ -1,0 +1,217 @@
+# ToneKit · AI 吉他分轨与效果器搭配工具
+
+> 上传一首歌，AI 分出吉他轨，分析音色特征，结合你的**吉他品牌型号与拾音器布局**，
+> 推荐一套带**信号流顺序引导**的效果器链和参数，并直接渲染试听。
+>
+> **全程本地运行，音频不上传。**
+
+ToneKit 面向正在扒歌、学音色搭配的音乐人。它不声称能“100% 还原原版音色”——
+真实歌曲经过录音、音箱、麦克风、母带和演奏手法的层层加工，自动识别具体效果器型号
+仍是业界难题。ToneKit 的核心做法是：**分轨 → 实测原曲吉他的音色特征 →
+反向拟合你效果器上该拧的参数（目标模式）→ 按设备能力裁剪 → A/B 试听 → 反馈微调**，
+并把每一步“听到了什么、为什么是这个参数、为什么这么排”讲清楚。
+风格模板只作为参考/可手动指定，不再是默认结论。
+
+## 功能特性
+
+- **AI 吉他分轨**：基于 Demucs `htdemucs_6s` 六轨模型，输出独立吉他轨（可选鼓/贝斯/人声等全部音轨），支持 NVIDIA GPU 加速，无显卡自动回退 CPU。
+- **视频直接输入**：支持 MP4/MOV/MKV/AVI/WebM/FLV/TS 等视频，自动用 ffmpeg 提取 44.1kHz 立体声音轨后再分轨（ffmpeg 由 `imageio-ffmpeg` 自带，无需手动安装配置）。
+- **完整吉他数据库**：收录 41 个主流品牌、136+ 型号，包括 **Fender / Squier / Gibson / Epiphone / ESP / LTD / PRS / Strandberg / Ibanez / Jackson / Charvel / Schecter / Music Man / Suhr / Mayones / Ormsby / Aristides** 等；每个型号标注拾音器布局与经典搭配音箱。
+- **拾音器布局库**：`SSS / HSS / SSH / HSH / HH / SS / SH / HS / P90`，显式标注颈/中/桥位置，避免厂商命名歧义；单双线圈、P90、Filter'Tron 等类型的音色特征参与推荐。
+- **效果链顺序引导（新手核心）**：内置标准信号流
+  `调音器 → 哇音 → 压缩 → 推子 → 法兹/过载/失真 → 噪声门 → EQ → 箱头/箱体 → 调制 → 延迟 → 混响`，
+  每个位置都有中文原因与常见例外说明，防止“瞎子摸象乱排”。
+- **🎯 原曲音色反向拟合（默认主模式）**：直接提取明亮度、失真/削波、压缩动态、延迟周期、混响尾音、市电哼声等特征，**逐特征映射为效果链与参数**（失真度→驱动量、动态→压缩比/阈值、自相关→延迟时间、RT60→混响空间与湿声、明暗差→三段 EQ），输出「原曲音色画像」、拟合依据表与特征覆盖度；风格匹配（14 种模板）仅作参考，也可手动强制按风格出方案。
+- **试听反馈闭环**：网页端提供「太亮/太暗、失真加重/减轻、延迟/混响增减」按钮，在当前方案上即时改参数并重新渲染，无需重新分轨。
+- **诚实的能力边界**：合唱/相位/哇音等调制效果无法从混音分轨可靠识别，软件不猜测，明确标注「需手动」；AI 分轨仍带原曲箱头/空间尾音，参数方案建议用自己的干声吉他在设备上验证。
+- **按真实设备适配方案（新手友好）**：内置常见综合效果器档案（**VING Flybro FB-100**、**JOYO JAM BUDDY / JAM BUDDY II**、Zoom G1Xon/G1 Four、Boss GT-1/ME-80/GX-100、NUX MG-101/MG-300、Valeton GP-100、Mooer GE150/GE200、Line 6 POD Go/HX Stomp、Joyo 等），自动处理三类现实约束：**效果块数量上限**（按优先级保核心砍装饰）、**效果互斥二选一**（如廉价机型驱动块/调制块/空间块共用，按风格决定保留谁）、**参数开放程度**（只输出设备旋钮能调的参数，其余标注“出厂默认/需编辑器调整”）。也支持 `--max-blocks` 自定义任意设备。
+- **类硬件仿真效果链界面**：网页端按真实综合效果器 App 的风格渲染信号流——暗色机架、彩色描边踏板（SVG 图标+缩写）、连线箭头、DRIVE/EQ/AMP·CAB 虚线分组；**点击任意踏板**即切换下方参数面板（参数比例条、推荐理由、建议位置），纯 CSS 实现，无需 JavaScript 即可交互。
+- **独立箱体模拟 CAB**：AMP（箱头前级）与 CAB（箱体/麦克风）分为两个环节，对应 FB-100 等设备的 AMP/CAB 模块；有 `irs/<amp_id>.wav` 时加载真实 IR，否则使用内置合成 4×12 箱体脉冲响应卷积。FB-100 按 8 大模块（含独立 CAB）计数，一体箱设备的 CAB 自动并入 AMP 不重复占块。
+- **Guitar Pro 式 MIDI 音源**：上传 Guitar Pro 导出的 `.mid`，软件用 Karplus-Strong 物理建模合成吉他音符（采样优先：把你的单音干声按 MIDI 音符号命名（如 `45.wav`=A2）放进 `samples/` 即自动优先使用你的琴的采样），再套同一套效果链输出调制音色。
+- **本地渲染试听**：基于 Spotify `pedalboard` 实时渲染效果链；支持把自备 IR 箱体采样放入 `irs/` 目录获得真实箱头+麦克风音色；无 IR 时给出算法近似并明确标注。
+- **我的干声标准对照（最准的试听方式）**：可再上传自己吉他的 **DI 干声**（音频或视频，视频自动提取音轨），软件用原曲拟合出的同一套参数处理它，输出「你的吉他 + 目标效果器」的对照音色；反馈微调时干声对照会同步重渲染。若录音来自 FB-100 干净预设（已带箱体），勾选"已带音箱/箱体模拟"可跳过软件 AMP/CAB 避免二次染色。注意：处理分轨得到的"原曲参考音"属于二次加工，干声对照才是在你真实吉他上的预期效果。
+- **命令行 + 网页界面**：CLI 适合脚本化，Gradio 网页界面支持上传、品牌联动选择、设备档案选择、A/B 试听与配置 JSON 导出。
+
+### 没有 DI 盒，如何用 VING FB-100 录干声
+
+FB-100 的 USB 口在多数电脑上识别为 **2 进 2 出 USB 声卡**（MIDI 部分免驱），但 `FX REC`
+默认录制效果链输出，因此需要在设备上做一个"近干声预设"。
+
+> ⚠️ **Windows 声卡异常（代码 10）排查**：若设备管理器中「VING FB-100 Audio」带黄色感叹号
+> （Code 10，无法启动），先用取卡针按机身复位孔重启设备、换数据线并直连电脑 USB 口；
+> 仍无效则到官网支持页 <http://www.musicving.com/?XZ/> 下载官方配套软件/固件
+> （新版手册注明 Windows 用作声卡可能需要安装对应驱动），或联系官网客服
+> （电话/微信 15116105851）索取驱动。设备恢复正常后再按下面步骤录音。
+
+1. USB 连接电脑，打开免费录音软件（如 Audacity），录音设备选择 FB-100 USB；
+2. 在 FB-100（或官方 App）新建预设：DRV/驱动关闭或置零、AMP 选最干净模型、**CAB 旁路/选无 IR**（若固件允许）、EQ 居中平直、MOD/DLY/RVB 全关；
+3. 吉他 IN 接入，用 GLOBAL 里的输入电平把峰值调到 -6dB 左右（避免削波），`FX REC` 音量合适即可；
+4. 录一段你熟悉的乐句（单音、和弦各来一点），保存 WAV 后上传到 ToneKit 的干声区，并勾选"已带音箱/箱体模拟"；
+5. 若 CAB 无法完全旁路，录到的声音会带轻微箱体染色——勾选该选项后软件会跳过自身 AMP/CAB，只叠加驱动/EQ/空间效果，仍可作为有效对照。
+
+> 想做 GP 式采样音源：按上面方法分别录 6 根弦的空弦音（或 0–12 品单音），命名为 MIDI 音符号（`40.wav`=E2、`43.wav`=G2、`45.wav`=A2……）放入项目 `samples/` 目录即可。
+
+## 安装
+
+需要 **Python 3.12**（3.14 等过新版本依赖链可能不兼容）。
+
+```powershell
+# 1. 创建虚拟环境
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+
+# 2a. NVIDIA 显卡（推荐，CUDA 12.1 版 PyTorch）
+pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cu121
+
+# 国内网络若官方源很慢/卡死，可用阿里云镜像直接下载 wheel 后本地安装：
+#   https://mirrors.aliyun.com/pytorch-wheels/cu121/
+# pip install torch-2.5.1+cu121-cp312-cp312-win_amd64.whl
+
+# 2b. 无显卡则安装 CPU 版
+# pip install torch==2.5.1
+
+# 3. 安装其余依赖（含网页界面、MIDI 与 ffmpeg）
+pip install -r requirements.txt
+# 国内网络可加镜像：-i https://pypi.tuna.tsinghua.edu.cn/simple
+```
+
+> 不想装 Python 也可以用项目自带的 `启动ToneKit.bat`（前提是已按上面步骤建好 `.venv`），
+> 双击后自动启动网页并打开浏览器。
+
+首次分轨会自动下载 Demucs 模型权重（约 80MB，缓存在用户目录）。
+
+## 使用
+
+### 一键流程（推荐）
+
+```powershell
+# 分轨 → 分析 → 推荐 → 渲染
+python -m tonekit run "我的歌.mp3" -o output --brand ltd --model ec1000
+
+# 指定拾音器布局与风格
+python -m tonekit run "song.wav" --brand fender --model stratocaster --pickup SSS --style blues
+```
+
+输出目录包含：
+
+- `*.guitar.wav`：AI 分离出的吉他轨
+- `recommendation.json`：完整推荐（顺序、参数、理由、特征）
+- `*.tonekit.wav`：套用推荐效果链后的音频
+
+### 分步命令
+
+```powershell
+python -m tonekit brands        # 查看全部品牌型号
+python -m tonekit pickups       # 查看拾音器布局
+python -m tonekit styles        # 查看风格模板
+python -m tonekit hardware      # 查看设备能力档案
+
+# 按你的综合效果器适配（块数/互斥/参数）
+python -m tonekit run song.mp3 --brand esp --model ec1000 --hardware boss_me80
+python -m tonekit recommend guitar.wav --hardware generic_multi --max-blocks 4
+
+python -m tonekit separate song.mp3 -o output           # 仅分轨
+python -m tonekit analyze output/song.guitar.wav        # 分析音色特征
+python -m tonekit recommend output/song.guitar.wav --brand prs --model custom24
+python -m tonekit render output/song.guitar.wav --recommendation output/recommendation.json -o out.wav
+```
+
+### 网页界面
+
+```powershell
+python webapp/app.py
+# 浏览器打开 http://127.0.0.1:7860
+```
+
+## 效果链为什么是这个顺序
+
+| 顺序 | 环节 | 为什么 |
+|---|---|---|
+| 1 | 调音器 | 必须在最前，否则效果尾音会干扰调音 |
+| 2 | 哇音/移调 | 放在失真前，滤波扫频才会被增益染色 |
+| 3 | 压缩 | 统一力度、延长延音，并推动后续失真 |
+| 4 | 推子 | 干净增益推动箱头，提升独奏音量 |
+| 5 | 法兹 → 过载 → 失真 | 法兹对前端信号敏感，通常放过载前 |
+| 6 | 噪声门 | 高增益下收紧失真噪底 |
+| 7 | EQ | 箱头前塑造进箱音色，或进效果回路做混音调整 |
+| 8 | 箱头/箱体 | 音色核心；无箱体的箱头模拟会刺耳 |
+| 9 | 合唱/相位/镶边/颤音 | 调制类放箱头后更干净 |
+| 10 | 延迟 | 先有清晰回声，再叠混响 |
+| 11 | 混响 | 通常收尾，模拟空间 |
+
+常见例外（压缩放失真后、门放失真前、调制进效果回路等）会在推荐结果的 `warnings`
+与每条效果的 `tip` 中说明——顺序是主流经验，不是教条。
+
+## 项目结构
+
+```
+tonekit/
+├── tonekit/
+│   ├── separation.py    # Demucs 分轨（全时长、44.1kHz 立体声契约）
+│   ├── media.py         # 视频/音频输入探测与 ffmpeg 音轨提取
+│   ├── features.py      # 音色特征提取（亮度/失真/压缩/延迟/混响/哼声）
+│   ├── guitar_db.py     # 品牌型号与拾音器数据库
+│   ├── recommend.py     # 目标音色反向拟合引擎 + 风格模板 + 反馈微调
+│   ├── hardware.py      # 设备能力适配（块数/互斥/参数裁剪）
+│   ├── chain_order.py   # 效果链顺序规则与引导文案
+│   ├── chain.py         # pedalboard 渲染 + 合成/真实 IR 箱体
+│   ├── chain_visual.py  # 仿真踏板链与音色画像 HTML 组件
+│   ├── midi_synth.py    # MIDI → Karplus-Strong/采样音源
+│   ├── cli.py           # 命令行
+│   └── data/
+│       ├── guitars.yaml  # 品牌型号库（可直接 PR 扩充）
+│       ├── pickups.yaml  # 拾音器布局与特征
+│       ├── styles.yaml   # 音箱库与风格效果链模板
+│       └── hardware.yaml # 综合效果器能力档案（可按说明书校正）
+├── webapp/app.py        # Gradio 界面
+├── examples/            # 示例 MIDI
+├── irs/                 # 自备 IR（不入库）
+├── samples/             # 自备吉他采样（不入库，命名见上文）
+├── tests/
+└── 启动ToneKit.bat       # Windows 双击启动
+```
+
+## 音频格式说明
+
+- 分轨与渲染统一为 **44.1kHz 立体声 float32**，长音频由 Demucs 内部分段处理，不截断。
+- 推荐引擎使用启发式特征，**不是效果器型号识别**；参数为起始值，请用耳朵微调。
+- 检测到的“延迟时间”可能是歌曲节奏周期，可信度低时会自动回退到风格默认值并提示。
+
+## 版权与合规（重要）
+
+- ToneKit 仅供**个人学习、扒歌练习与研究**使用。请尊重音乐人的著作权，不要将分离/处理后的
+  他人作品用于公开传播、商用或任何侵权用途。
+- 本仓库**不包含、也不授权任何商业插件、箱体 IR 采样或吉他采样**。`irs/` 与 `samples/`
+  目录请只放入你拥有授权、CC0 或自行录制的素材；商业音箱模拟插件（Neural DSP 等）需自行
+  购买授权后在 DAW 中使用。
+- Demucs 模型权重由 Facebook Research 发布，遵循其各自许可，首次运行时从官方渠道下载；
+  本工具生成的音频（含分轨与处理结果）默认仅供个人学习，请勿公开传播或商用。
+- 仓库中的示例 MIDI 仅为演示用原创简单 riff，可自由用于学习。
+
+## 贡献
+
+品牌库和风格模板都是 YAML，补充一个型号只需在 `tonekit/data/guitars.yaml` 增加一条：
+
+```yaml
+- {id: my-model, name: My Model, pickup: HSH, amp: mesa_rectifier,
+   tags: [metal], note: 一句话特点}
+```
+
+欢迎提交：新品牌/型号、风格模板与参数修正、特征算法改进、界面翻译、测试音频。
+提交前请运行 `python tests/test_smoke.py`。
+
+## 路线图
+
+- [x] Demucs 六轨分轨
+- [x] 品牌/拾音器数据库与顺序引导
+- [x] 特征分析 + 规则推荐 + pedalboard 渲染
+- [x] Gradio 界面
+- [ ] 更强分轨模型（BS-RoFormer / MelBand RoFormer）可选后端
+- [ ] 和弦/六线谱识别（扒歌延伸）
+- [ ] 用户反馈驱动的参数权重自学习
+- [ ] NAM 神经网络箱头模型与 IR 管理
+- [ ] Windows 便携版打包
+
+## License
+
+[MIT](LICENSE)

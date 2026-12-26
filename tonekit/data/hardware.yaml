@@ -1,0 +1,327 @@
+# 设备能力档案库
+#
+# 用途：让推荐结果适配用户手里的真实设备：
+#   1) max_blocks：设备同时能开启的效果块上限（含箱头块时由 count_amp 决定是否计入）
+#   2) unavailable：该设备没有的效果类型（或被固件隐藏）
+#   3) params：每个效果真正可调的参数白名单；不在名单内的参数会被裁剪并提示
+#   4) exclusive_groups：同一组内只能开启一个（廉价综合效果器常见：驱动块、调制块、空间块共用）
+#
+# 注意：以下为常见固件版本的「参考能力」，同型号不同固件/批次可能不同。
+# 所有数字都可直接修改，欢迎按自己设备的说明书 PR 校正。
+# default_support:
+#   full  = 开放全部参数
+#   basic = 仅开放 core_params 中列出的核心参数（每块通常只有 2~3 个旋钮）
+#   none  = 未在 params 中显式列出的效果一律不可用
+
+version: 1
+
+core_params:
+  compressor: [threshold_db, ratio]
+  overdrive: [drive, tone, level]
+  distortion: [drive, level]
+  fuzz: [drive, level]
+  boost: [gain_db]
+  noise_gate: [threshold_db]
+  eq: [low_db, mid_db, high_db]
+  chorus: [rate_hz, depth, mix]
+  phaser: [rate_hz, depth, mix]
+  flanger: [rate_hz, depth, mix]
+  tremolo: [rate_hz, depth]
+  delay: [delay_ms, feedback, mix]
+  reverb: [room_size, wet_level]
+
+profiles:
+  - id: daw_full
+    name: DAW 软件效果链 / 插件（无块数限制，参数完整）
+    type: daw
+    max_blocks: 99
+    count_amp: false
+    amp_modeling: true
+    ir_support: true
+    default_support: full
+    exclusive_groups: []
+    note: 软件环境不受硬件限制，完整保留全部效果与参数。
+
+  - id: pedal_board
+    name: 独立单块效果器板（每块一个效果，自由组合）
+    type: pedals
+    max_blocks: 99
+    count_amp: false
+    amp_modeling: false
+    ir_support: false
+    default_support: full
+    exclusive_groups: []
+    note: 单块板本身没有块数限制；箱头/箱体需由音箱或 IR 加载器提供。
+
+  - id: generic_multi
+    name: 通用入门综合效果器（3 块保守模式）
+    type: multi_fx
+    max_blocks: 3
+    count_amp: true
+    amp_modeling: true
+    ir_support: false
+    default_support: basic
+    unavailable: [fuzz, phaser, flanger, tremolo, wah, pitch, limiter]
+    exclusive_groups:
+      - [boost, fuzz, overdrive, distortion]
+      - [chorus, phaser, flanger, tremolo]
+      - [delay, reverb]
+    note: 适用于只有少量效果块、驱动/调制/空间常共用模块的廉价机型；请按说明书放宽或收紧。
+
+  - id: zoom_g1xon
+    name: Zoom G1Xon
+    type: multi_fx
+    max_blocks: 5
+    count_amp: true
+    amp_modeling: true
+    ir_support: false
+    default_support: basic
+    unavailable: [fuzz, phaser, flanger, tremolo, pitch, limiter]
+    exclusive_groups:
+      - [overdrive, distortion, fuzz]
+      - [chorus, phaser, flanger, tremolo]
+    params:
+      eq: [low_db, mid_db, high_db]
+    note: 约 5 个效果块，每块旋钮有限；延迟与混响通常可同时开启。
+
+  - id: zoom_g1_four
+    name: Zoom G1 Four / G1X Four
+    type: multi_fx
+    max_blocks: 5
+    count_amp: true
+    amp_modeling: true
+    ir_support: false
+    default_support: basic
+    unavailable: [fuzz, pitch, limiter]
+    exclusive_groups:
+      - [overdrive, distortion, fuzz]
+      - [chorus, phaser, flanger, tremolo]
+    note: 5 块链路，支持 Amp Modeler；参数仍以旋钮可映射项为准。
+
+  - id: zoom_g2x_four
+    name: Zoom G2X Four
+    type: multi_fx
+    max_blocks: 6
+    count_amp: true
+    amp_modeling: true
+    ir_support: false
+    default_support: basic
+    unavailable: [pitch, limiter]
+    exclusive_groups:
+      - [overdrive, distortion, fuzz]
+      - [chorus, phaser, flanger, tremolo]
+
+  - id: boss_gt1
+    name: Boss GT-1
+    type: multi_fx
+    max_blocks: 6
+    count_amp: true
+    amp_modeling: true
+    ir_support: false
+    default_support: basic
+    unavailable: [pitch, limiter]
+    exclusive_groups:
+      - [overdrive, distortion, fuzz]
+      - [chorus, phaser, flanger, tremolo]
+    note: 便携式综合效果器，块数与参数以 Boss Tone Studio 中可见模块为准。
+
+  - id: boss_me80
+    name: Boss ME-80
+    type: multi_fx
+    max_blocks: 8
+    count_amp: true
+    amp_modeling: true
+    ir_support: false
+    default_support: basic
+    unavailable: [pitch, limiter]
+    exclusive_groups:
+      - [overdrive, distortion, fuzz]
+      - [chorus, phaser, flanger, tremolo]
+    params:
+      eq: [low_db, mid_db, high_db]
+    note: 8 个效果段，但每段只有少量旋钮可实时调；详细参数需在电脑编辑器里改。
+
+  - id: boss_gx100
+    name: Boss GX-100
+    type: multi_fx
+    max_blocks: 12
+    count_amp: true
+    amp_modeling: true
+    ir_support: true
+    default_support: full
+    unavailable: [pitch]
+    exclusive_groups: []
+    note: 现代高端机型，模块与参数开放度高，支持 IR。
+
+  - id: nux_mg101
+    name: NUX MG-101
+    type: multi_fx
+    max_blocks: 4
+    count_amp: true
+    amp_modeling: true
+    ir_support: false
+    default_support: basic
+    unavailable: [fuzz, phaser, flanger, tremolo, pitch, limiter]
+    exclusive_groups:
+      - [overdrive, distortion, fuzz]
+      - [chorus, phaser, flanger, tremolo]
+      - [delay, reverb]
+
+  - id: nux_mg300
+    name: NUX MG-300
+    type: multi_fx
+    max_blocks: 8
+    count_amp: true
+    amp_modeling: true
+    ir_support: true
+    default_support: basic
+    unavailable: [pitch, limiter]
+    exclusive_groups:
+      - [overdrive, distortion, fuzz]
+      - [chorus, phaser, flanger, tremolo]
+    note: 支持加载第三方 IR；参数可在手机/电脑编辑器中扩展。
+
+  - id: valeton_gp100
+    name: Valeton GP-100
+    type: multi_fx
+    max_blocks: 5
+    count_amp: true
+    amp_modeling: true
+    ir_support: false
+    default_support: basic
+    unavailable: [fuzz, pitch, limiter]
+    exclusive_groups:
+      - [overdrive, distortion, fuzz]
+      - [chorus, phaser, flanger, tremolo]
+
+  - id: mooer_ge150
+    name: Mooer GE150
+    type: multi_fx
+    max_blocks: 9
+    count_amp: true
+    amp_modeling: true
+    ir_support: false
+    default_support: basic
+    unavailable: [pitch]
+    exclusive_groups:
+      - [overdrive, distortion, fuzz]
+      - [chorus, phaser, flanger, tremolo]
+
+  - id: mooer_ge200
+    name: Mooer GE200
+    type: multi_fx
+    max_blocks: 10
+    count_amp: true
+    amp_modeling: true
+    ir_support: true
+    default_support: full
+    unavailable: [pitch]
+    exclusive_groups: []
+
+  - id: line6_podgo
+    name: Line 6 POD Go
+    type: multi_fx
+    max_blocks: 8
+    count_amp: true
+    amp_modeling: true
+    ir_support: true
+    default_support: full
+    unavailable: []
+    exclusive_groups: []
+    note: 块数上限以固件/音色编辑器为准，支持第三方 IR。
+
+  - id: hx_stomp
+    name: Line 6 HX Stomp
+    type: multi_fx
+    max_blocks: 6
+    count_amp: true
+    amp_modeling: true
+    ir_support: true
+    default_support: full
+    unavailable: []
+    exclusive_groups: []
+    note: 可用模块总数受 DSP 限制，实际同时开启块数可能低于标称，以 HX Edit 为准。
+
+  - id: joyo_gembox
+    name: Joyo GEM BOX 系列
+    type: multi_fx
+    max_blocks: 5
+    count_amp: true
+    amp_modeling: true
+    ir_support: false
+    default_support: basic
+    unavailable: [fuzz, phaser, flanger, tremolo, pitch, limiter]
+    exclusive_groups:
+      - [overdrive, distortion, fuzz]
+      - [chorus, phaser, flanger, tremolo]
+
+  - id: ving_fb100
+    name: VING Flybro FB-100（智能音箱/综合效果器，官方 App 八模块）
+    type: multi_fx
+    max_blocks: 8
+    count_amp: true
+    separate_cab: true
+    amp_modeling: true
+    ir_support: true
+    default_support: basic
+    unavailable: [pitch, limiter]
+    exclusive_groups:
+      - [boost, fuzz, overdrive, distortion]
+      - [chorus, phaser, flanger, tremolo]
+    params:
+      eq: [low_hz, low_db, mid_hz, mid_db, high_hz, high_db]
+      delay: [delay_ms, feedback, mix]
+      reverb: [room_size, wet_level]
+    note: 74 个效果，PRE/DRV/AMP/CAB/EQ/MOD/DLY/RVB 八大类各占一个模块，同类只能选一个；
+      每模块以 Gain/Tone/Vol 等少量旋钮为主，EQ 为吉他 5 段（100/500/1k/3k/6k）或贝斯 5 段；
+      内置 20 个箱体 IR 并支持额外导入，可在 App 中加载自定义 IR。
+
+  - id: joyo_jam_buddy
+    name: JOYO JAM BUDDY（一代练习音箱，CLEAN/OD+延迟+混响）
+    type: practice_amp
+    max_blocks: 4
+    count_amp: true
+    amp_modeling: false
+    ir_support: false
+    default_support: basic
+    unavailable: [fuzz, chorus, phaser, flanger, tremolo, wah, pitch, eq, noise_gate, limiter]
+    exclusive_groups:
+      - [boost, fuzz, overdrive, distortion]
+    params:
+      delay: [delay_ms, feedback, mix]
+      reverb: [room_size, wet_level]
+    note: 蓝牙练习音箱：CLEAN/OD 两个通道（OD 含 CLASSIC/HIGAIN），只有 TIME/MIX/FEEDBACK
+      延迟与混响旋钮，没有独立 EQ/调制/噪声门模块；音色靠 GAIN/TONE 与通道切换。
+
+  - id: joyo_jam_buddy_ii
+    name: JOYO JAM BUDDY II（音箱模型 + MOD/DLY/RVB）
+    type: practice_amp
+    max_blocks: 5
+    count_amp: true
+    amp_modeling: true
+    ir_support: false
+    default_support: basic
+    unavailable: [fuzz, wah, pitch, eq, noise_gate, limiter]
+    exclusive_groups:
+      - [boost, fuzz, overdrive, distortion]
+      - [chorus, phaser, flanger, tremolo]
+    params:
+      delay: [delay_ms, feedback, mix]
+      reverb: [room_size, wet_level]
+      chorus: [rate_hz, depth, mix]
+    note: 二代含 8 种音箱模型（如 J800 Lo 清音、5153 6L6 OD 高增益）与 MOD/DLY/RVB 模块，
+      参数需通过面板旋钮按压进入编辑；无独立 EQ 段与 IR 导入。
+
+  - id: custom
+    name: 自定义设备（用 --max-blocks 指定块数）
+    type: custom
+    max_blocks: 4
+    count_amp: true
+    amp_modeling: true
+    ir_support: false
+    default_support: basic
+    unavailable: [pitch, limiter]
+    exclusive_groups:
+      - [overdrive, distortion, fuzz]
+      - [chorus, phaser, flanger, tremolo]
+    note: 兜底档案：块数可用 --max-blocks 覆盖，其余按保守能力处理。

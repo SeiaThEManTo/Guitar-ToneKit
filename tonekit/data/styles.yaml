@@ -1,0 +1,284 @@
+# 风格模板与音箱库
+# chain 中 effect id 必须存在于 chain_order.py 的 EFFECT_CATALOG；
+# 实际输出时会按「信号流顺序」自动重排，模板里的书写顺序不影响最终链序。
+# 可渲染效果由 chain.py 自动映射到 pedalboard；无法本地渲染的（如 wah、amp 建模）
+# 会标注为建议插件/IR 占位，供 DAW 中补全。
+
+version: 1
+
+amps:
+  - id: fender_twin
+    name: Fender Twin Reverb
+    origin: 美国
+    character: 清澈透明、动态大、明亮干净
+    gain_class: clean
+    brightness: 0.85
+    typical: [clean_pop, funk, jazz, country]
+  - id: fender_deluxe
+    name: Fender Deluxe Reverb
+    origin: 美国
+    character: 温暖电子管、轻度过载、弹簧混响
+    gain_class: crunch
+    brightness: 0.65
+    typical: [blues, country, indie, rock]
+  - id: fender_bassman
+    name: Fender Bassman
+    origin: 美国
+    character: 布鲁斯基石，肥厚中频、自然破音
+    gain_class: crunch
+    brightness: 0.6
+    typical: [blues, rock]
+  - id: vox_ac30
+    name: Vox AC30
+    origin: 英国
+    character: 叮当高频、EL84 甜美过载、英伦味
+    gain_class: crunch
+    brightness: 0.8
+    typical: [indie, britpop, blues, jangle]
+  - id: marshall_plexi
+    name: Marshall Plexi (1959)
+    origin: 英国
+    character: 经典摇滚 crunch，中频突出
+    gain_class: crunch
+    brightness: 0.62
+    typical: [classic_rock, blues, hard_rock]
+  - id: marshall_jcm800
+    name: Marshall JCM800
+    origin: 英国
+    character: 硬摇滚/金属过载，颗粒分明
+    gain_class: high
+    brightness: 0.58
+    typical: [hard_rock, metal, shred]
+  - id: mesa_mark_v
+    name: Mesa/Boogie Mark V
+    origin: 美国
+    character: 全能三通道，融合到高增益
+    gain_class: high
+    brightness: 0.55
+    typical: [fusion, rock, metal, progressive]
+  - id: mesa_rectifier
+    name: Mesa/Boogie Dual Rectifier
+    origin: 美国
+    character: 现代金属厚实高增益、低频凶猛
+    gain_class: high
+    brightness: 0.5
+    typical: [metal, djent, hard_rock]
+  - id: soldano_slo
+    name: Soldano SLO-100
+    origin: 美国
+    character: 紧致清晰的高增益，速弹利器
+    gain_class: high
+    brightness: 0.6
+    typical: [shred, metal, fusion]
+  - id: orange_rockerverb
+    name: Orange Rockerverb
+    origin: 英国
+    character: 英式厚实高增益、中频浓
+    gain_class: high
+    brightness: 0.52
+    typical: [metal, stoner, hard_rock]
+  - id: peavey_5150
+    name: Peavey 5150 / EVH
+    origin: 美国
+    character: 美式金属侵略性高增益
+    gain_class: high
+    brightness: 0.55
+    typical: [metal, hard_rock]
+  - id: hiwatt_dr103
+    name: Hiwatt DR103
+    origin: 英国
+    character: 干净通透、动态开阔，Pink Floyd
+    gain_class: clean
+    brightness: 0.7
+    typical: [ambient, prog, clean]
+
+styles:
+  - id: clean_pop
+    name: 清亮流行
+    tagline: 干净、通透、带空间感的流行清音
+    needs: {gain: 0.1, brightness: 0.75, output: 0.4}
+    amp: fender_twin
+    chain: [compressor, chorus, delay, reverb]
+    params:
+      compressor: {threshold_db: -20, ratio: 2.5, attack_ms: 12, release_ms: 120, makeup_db: 1.5}
+      chorus: {rate_hz: 0.8, depth: 0.25, mix: 0.25}
+      delay: {delay_ms: 320, feedback: 0.25, mix: 0.2}
+      reverb: {room_size: 0.35, wet_level: 0.22}
+    fit_note: 三单或 HSS 最搭，双线圈会偏厚。
+
+  - id: funk
+    name: 放克 Funk
+    tagline: 紧凑、颗粒、切分音的律动音色
+    needs: {gain: 0.15, brightness: 0.85, output: 0.5}
+    amp: fender_twin
+    chain: [compressor, boost, wah, delay, reverb]
+    params:
+      compressor: {threshold_db: -16, ratio: 4, attack_ms: 5, release_ms: 80, makeup_db: 2.5}
+      boost: {gain_db: 4, tone: 0.65}
+      delay: {delay_ms: 115, feedback: 0.18, mix: 0.12}
+      reverb: {room_size: 0.18, wet_level: 0.12}
+    fit_note: SSS/SS 单线圈的鼻音和音头最适合放克。
+
+  - id: blues
+    name: 布鲁斯 Blues
+    tagline: 温暖粗粝、会“呼吸”的轻度过载
+    needs: {gain: 0.4, brightness: 0.55, output: 0.5}
+    amp: fender_deluxe
+    chain: [compressor, overdrive, tremolo, delay, reverb]
+    params:
+      compressor: {threshold_db: -22, ratio: 2, attack_ms: 20, release_ms: 160, makeup_db: 1}
+      overdrive: {drive: 0.35, tone: 0.55, level: 0.7}
+      tremolo: {rate_hz: 4.5, depth: 0.35, mix: 0.5}
+      delay: {delay_ms: 260, feedback: 0.22, mix: 0.15}
+      reverb: {room_size: 0.3, wet_level: 0.2}
+    fit_note: Strat/Tele 单线圈 + 电子管音箱是经典配方。
+
+  - id: country
+    name: 乡村 Country
+    tagline: 锐利 twang 与 slapback 回声
+    needs: {gain: 0.18, brightness: 0.8, output: 0.4}
+    amp: fender_deluxe
+    chain: [compressor, overdrive, delay, reverb]
+    params:
+      compressor: {threshold_db: -18, ratio: 3, attack_ms: 8, release_ms: 100, makeup_db: 2}
+      overdrive: {drive: 0.2, tone: 0.7, level: 0.65}
+      delay: {delay_ms: 110, feedback: 0.3, mix: 0.22}
+      reverb: {room_size: 0.22, wet_level: 0.18}
+    fit_note: Telecaster 是乡村音色的标准答案。
+
+  - id: classic_rock
+    name: 经典摇滚 Classic Rock
+    tagline: 70 年代英式 crunch，中频歌唱感
+    needs: {gain: 0.5, brightness: 0.55, output: 0.65}
+    amp: marshall_plexi
+    chain: [boost, overdrive, delay, reverb]
+    params:
+      boost: {gain_db: 6, tone: 0.55}
+      overdrive: {drive: 0.45, tone: 0.5, level: 0.75}
+      delay: {delay_ms: 380, feedback: 0.3, mix: 0.18}
+      reverb: {room_size: 0.4, wet_level: 0.22}
+    fit_note: Les Paul + Plexi 是教科书组合。
+
+  - id: hard_rock
+    name: 硬摇滚 Hard Rock
+    tagline: 紧实力度与明显失真
+    needs: {gain: 0.7, brightness: 0.55, output: 0.75}
+    amp: marshall_jcm800
+    chain: [compressor, overdrive, distortion, noise_gate, delay, reverb]
+    params:
+      compressor: {threshold_db: -20, ratio: 2.5, attack_ms: 10, release_ms: 120, makeup_db: 1.5}
+      overdrive: {drive: 0.4, tone: 0.5, level: 0.7}
+      distortion: {drive: 0.55, level: 0.7}
+      noise_gate: {threshold_db: -45, ratio: 4, attack_ms: 1, release_ms: 80}
+      delay: {delay_ms: 300, feedback: 0.25, mix: 0.16}
+      reverb: {room_size: 0.35, wet_level: 0.2}
+    fit_note: HH 双线圈输出更高，更容易推动箱头。
+
+  - id: metal
+    name: 金属 Metal
+    tagline: 高增益、紧致低频、噪声门收束
+    needs: {gain: 0.92, brightness: 0.5, output: 0.9}
+    amp: mesa_rectifier
+    chain: [noise_gate, boost, distortion, eq, delay, reverb]
+    params:
+      noise_gate: {threshold_db: -40, ratio: 6, attack_ms: 0.5, release_ms: 60}
+      boost: {gain_db: 8, tone: 0.45}
+      distortion: {drive: 0.85, level: 0.8}
+      eq: {low_hz: 120, low_db: 3, mid_hz: 800, mid_db: -2, high_hz: 4000, high_db: 2}
+      delay: {delay_ms: 180, feedback: 0.18, mix: 0.1}
+      reverb: {room_size: 0.18, wet_level: 0.12}
+    fit_note: HH/HSH 高输出拾音器 + 高增益箱头；降弦建议 7/8 弦琴。
+
+  - id: djent
+    name: 降弦 Djent / 前卫
+    tagline: 超紧中频、切分节奏、现代高增益
+    needs: {gain: 0.9, brightness: 0.48, output: 0.9}
+    amp: mesa_rectifier
+    chain: [noise_gate, distortion, eq, delay, reverb]
+    params:
+      noise_gate: {threshold_db: -38, ratio: 8, attack_ms: 0.3, release_ms: 50}
+      distortion: {drive: 0.9, level: 0.85}
+      eq: {low_hz: 90, low_db: 4, mid_hz: 650, mid_db: -4, high_hz: 3500, high_db: 1}
+      delay: {delay_ms: 150, feedback: 0.15, mix: 0.08}
+      reverb: {room_size: 0.12, wet_level: 0.08}
+    fit_note: 无头 7/8 弦 Strandberg、Mayones 等最适合。
+
+  - id: punk
+    name: 朋克 Punk
+    tagline: 直接、粗糙、少修饰的失真
+    needs: {gain: 0.75, brightness: 0.7, output: 0.7}
+    amp: marshall_jcm800
+    chain: [distortion, reverb]
+    params:
+      distortion: {drive: 0.7, level: 0.8}
+      reverb: {room_size: 0.25, wet_level: 0.15}
+    fit_note: SG、Mustang、Danelectro 都很有朋克味。
+
+  - id: jazz
+    name: 爵士 Jazz
+    tagline: 温暖圆润、干净为主、轻微压缩
+    needs: {gain: 0.08, brightness: 0.45, output: 0.55}
+    amp: vox_ac30
+    chain: [compressor, eq, reverb]
+    params:
+      compressor: {threshold_db: -24, ratio: 2, attack_ms: 25, release_ms: 200, makeup_db: 1}
+      eq: {low_hz: 200, low_db: 2, mid_hz: 1200, mid_db: 1, high_hz: 5000, high_db: -1}
+      reverb: {room_size: 0.5, wet_level: 0.28}
+    fit_note: 空心琴 + 双线圈/P90 的暖厚最对味。
+
+  - id: indie_shoegaze
+    name: 独立 / 盯鞋 Indie & Shoegaze
+    tagline: 音墙、调制与长混响
+    needs: {gain: 0.45, brightness: 0.6, output: 0.55}
+    amp: fender_deluxe
+    chain: [compressor, overdrive, fuzz, chorus, phaser, delay, reverb]
+    params:
+      compressor: {threshold_db: -20, ratio: 2.5, attack_ms: 12, release_ms: 140, makeup_db: 1.5}
+      overdrive: {drive: 0.4, tone: 0.5, level: 0.7}
+      fuzz: {drive: 0.55, level: 0.7}
+      chorus: {rate_hz: 0.6, depth: 0.5, mix: 0.4}
+      phaser: {rate_hz: 0.5, depth: 0.6, mix: 0.4}
+      delay: {delay_ms: 450, feedback: 0.45, mix: 0.3}
+      reverb: {room_size: 0.85, wet_level: 0.5}
+    fit_note: Jazzmaster/Jaguar 等单线圈 + 大量空间效果。
+
+  - id: grunge
+    name: 垃圾摇滚 Grunge
+    tagline: 法兹与过载堆叠的泥泞失真
+    needs: {gain: 0.65, brightness: 0.5, output: 0.7}
+    amp: marshall_jcm800
+    chain: [fuzz, overdrive, chorus, reverb]
+    params:
+      fuzz: {drive: 0.6, level: 0.75}
+      overdrive: {drive: 0.45, tone: 0.45, level: 0.7}
+      chorus: {rate_hz: 1.2, depth: 0.3, mix: 0.25}
+      reverb: {room_size: 0.4, wet_level: 0.25}
+    fit_note: SG/Mustang + Big Muff 式法兹。
+
+  - id: ambient
+    name: 氛围 Ambient
+    tagline: 长延迟、大混响、漂浮声场
+    needs: {gain: 0.12, brightness: 0.55, output: 0.4}
+    amp: hiwatt_dr103
+    chain: [compressor, chorus, phaser, delay, reverb]
+    params:
+      compressor: {threshold_db: -18, ratio: 3, attack_ms: 15, release_ms: 180, makeup_db: 2}
+      chorus: {rate_hz: 0.4, depth: 0.4, mix: 0.3}
+      phaser: {rate_hz: 0.3, depth: 0.5, mix: 0.35}
+      delay: {delay_ms: 600, feedback: 0.55, mix: 0.35}
+      reverb: {room_size: 0.95, wet_level: 0.6}
+    fit_note: 任何琴都可，干净高动态箱头最佳。
+
+  - id: shred
+    name: 速弹 / 融合 Shred / Fusion
+    tagline: 紧致压缩、清晰高增益或干净 funk
+    needs: {gain: 0.6, brightness: 0.7, output: 0.8}
+    amp: soldano_slo
+    chain: [compressor, noise_gate, overdrive, delay, reverb]
+    params:
+      compressor: {threshold_db: -15, ratio: 4, attack_ms: 4, release_ms: 70, makeup_db: 3}
+      noise_gate: {threshold_db: -42, ratio: 5, attack_ms: 0.5, release_ms: 60}
+      overdrive: {drive: 0.5, tone: 0.6, level: 0.75}
+      delay: {delay_ms: 220, feedback: 0.3, mix: 0.18}
+      reverb: {room_size: 0.25, wet_level: 0.15}
+    fit_note: HSH/HH 超级斯特拉特 + 双摇琴桥。

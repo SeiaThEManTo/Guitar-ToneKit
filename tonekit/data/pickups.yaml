@@ -1,0 +1,84 @@
+# 拾音器布局数据库
+# 命名约定：三拾音器布局的缩写按「琴桥 → 中间 → 琴颈」顺序读取，
+# 每个条目同时显式写出 neck/middle/bridge 三个位置，避免不同厂商命名歧义。
+# 双拾音器布局按「琴桥 → 琴颈」读取。
+#
+# 特征维度均为 0~1 的相对值：
+#   brightness 明亮度 / warmth 温暖度 / output 输出功率
+#   noise      对 60Hz 市电哼声的敏感度（单线圈更高）
+#   attack     音头/颗粒感
+
+version: 1
+
+pickup_types:
+  single_coil:
+    name: 单线圈 (Single Coil)
+    description: 清亮通透、细节多，但易有工频哼声，适合清音、放克、布鲁斯。
+    traits: {brightness: 0.9, warmth: 0.35, output: 0.32, noise: 0.7, attack: 0.85}
+  humbucker:
+    name: 双线圈 (Humbucker)
+    description: 厚实温暖、输出高、抗噪，适合摇滚、金属、爵士。
+    traits: {brightness: 0.6, warmth: 0.75, output: 0.8, noise: 0.15, attack: 0.65}
+  p90:
+    name: P90 皂棒单线圈
+    description: 比普通单线圈更厚、中频突出，兼顾清晰度与粗犷感。
+    traits: {brightness: 0.72, warmth: 0.62, output: 0.55, noise: 0.45, attack: 0.8}
+  soapbar:
+    name: Soapbar 皂棒
+    description: 类似 P90 的扁平大块拾音器，声音圆润饱满。
+    traits: {brightness: 0.65, warmth: 0.68, output: 0.6, noise: 0.4, attack: 0.7}
+  lipstick:
+    name: Lipstick 口红拾音器
+    description: Danelectro 标志性金属管单线圈，带鼻音和廉价复古味。
+    traits: {brightness: 0.82, warmth: 0.45, output: 0.4, noise: 0.6, attack: 0.8}
+  filtertron:
+    name: Filter'Tron
+    description: Gretsch 风格双线圈，闪亮干净的中频，爵士/乡村摇滚。
+    traits: {brightness: 0.7, warmth: 0.6, output: 0.55, noise: 0.2, attack: 0.7}
+
+configs:
+  SSS:
+    name: SSS 三单
+    positions: {neck: single_coil, middle: single_coil, bridge: single_coil}
+    description: 经典 Strat 布局，玻璃般清亮，五档音色丰富，清音/放克/布鲁斯首选。
+    traits: {brightness: 0.9, warmth: 0.35, output: 0.32, noise: 0.7, attack: 0.85}
+  HSS:
+    name: HSS 桥双中颈单
+    positions: {neck: single_coil, middle: single_coil, bridge: humbucker}
+    description: 「胖 Strat」，桥位双线圈给摇滚厚度，颈中保留单线圈清亮。
+    traits: {brightness: 0.78, warmth: 0.52, output: 0.55, noise: 0.38, attack: 0.78}
+  SSH:
+    name: SSH 颈双中桥单
+    positions: {neck: humbucker, middle: single_coil, bridge: single_coil}
+    description: 颈位双线圈提供温暖厚实的爵士/抒情音色，桥位保持清亮。
+    traits: {brightness: 0.8, warmth: 0.5, output: 0.5, noise: 0.4, attack: 0.8}
+  HSH:
+    name: HSH 双单双
+    positions: {neck: humbucker, middle: single_coil, bridge: humbucker}
+    description: 超级斯特拉特（Ibanez RG 等）经典布局，桥位高增益、颈位暖厚、中间清亮。
+    traits: {brightness: 0.72, warmth: 0.55, output: 0.68, noise: 0.28, attack: 0.75}
+  HH:
+    name: HH 双线圈双
+    positions: {neck: humbucker, middle: null, bridge: humbucker}
+    description: Les Paul / SG / PRS 等经典双线圈布局，厚实高输出，摇滚金属通用。
+    traits: {brightness: 0.6, warmth: 0.75, output: 0.8, noise: 0.15, attack: 0.65}
+  SS:
+    name: SS 双单
+    positions: {neck: single_coil, middle: null, bridge: single_coil}
+    description: Telecaster 经典布局，桥位 twang 锐利、颈位温暖，乡村/布鲁斯/流行。
+    traits: {brightness: 0.86, warmth: 0.42, output: 0.36, noise: 0.68, attack: 0.88}
+  SH:
+    name: SH 桥单颈双
+    positions: {neck: humbucker, middle: null, bridge: single_coil}
+    description: 桥位清亮 twang，颈位厚实，兼顾乡村与摇滚。
+    traits: {brightness: 0.78, warmth: 0.56, output: 0.52, noise: 0.42, attack: 0.82}
+  HS:
+    name: HS 桥双颈单
+    positions: {neck: single_coil, middle: null, bridge: humbucker}
+    description: 颈位清亮、桥位高输出，兼顾清音与失真。
+    traits: {brightness: 0.74, warmth: 0.5, output: 0.58, noise: 0.38, attack: 0.78}
+  P90:
+    name: P90 双 P90
+    positions: {neck: p90, middle: null, bridge: p90}
+    description: 皂棒单线圈，中频厚实粗犷，爵士、布鲁斯、朋克、车库摇滚。
+    traits: {brightness: 0.72, warmth: 0.62, output: 0.55, noise: 0.45, attack: 0.8}

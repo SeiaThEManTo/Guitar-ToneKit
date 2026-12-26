@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tonekit"
+version = "0.1.0"
+description = "本地 AI 吉他分轨与效果器链推荐工具（含品牌/拾音器库与信号流顺序引导）"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "ToneKit Contributors" }]
+keywords = ["guitar", "audio", "stem-separation", "effects", "music", "demucs"]
+classifiers = [
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Multimedia :: Sound/Audio",
+]
+dependencies = [
+    "torch>=2.1",
+    "demucs==4.0.1",
+    "pedalboard>=0.9.0",
+    "librosa>=0.10.2",
+    "soundfile>=0.12.1",
+    "pyyaml>=6.0.1",
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "imageio-ffmpeg>=0.8.2",
+    "mido>=1.3.0",
+]
+
+[project.optional-dependencies]
+ui = ["gradio>=5.0"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+tonekit = "tonekit.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["tonekit*"]
+
+[tool.setuptools.package-data]
+tonekit = ["data/*.yaml"]

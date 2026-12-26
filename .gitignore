@@ -1,0 +1,31 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# 运行产物
+output/
+wheels/
+*.wav
+!tests/**/*.wav
+
+# 用户自备 IR 与吉他采样（版权归各自权利人，不入库）
+irs/*
+!irs/.gitkeep
+samples/*
+!samples/.gitkeep
+
+# Python 打包/测试缓存
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Gradio / 系统
+.gradio/
+.DS_Store

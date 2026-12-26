@@ -1,0 +1,395 @@
+# 吉他品牌与型号数据库
+# pickup 字段引用 pickups.yaml 中的布局缩写；pickup_detail 可覆盖拾音器类型。
+# tags 为风格倾向，用于效果链匹配；amp 为典型搭配音箱 id（见 styles.yaml）。
+# tier: budget 入门 / mid 中端 / pro 专业 / boutique 手工定制
+
+version: 1
+
+brands:
+  # ---------- 美系经典 ----------
+  - id: fender
+    name: Fender
+    country: 美国
+    tier: pro
+    models:
+      - {id: stratocaster, name: Stratocaster, pickup: SSS, amp: fender_twin, tags: [clean, funk, blues, pop, country], note: 经典三单，玻璃清音与五档切换}
+      - {id: strat_hss, name: Stratocaster HSS, pickup: HSS, amp: fender_deluxe, tags: [blues, rock, pop], note: 桥位双线圈兼顾失真}
+      - {id: telecaster, name: Telecaster, pickup: SS, amp: fender_deluxe, tags: [country, blues, rock, pop], note: 锐利 twang 与温暖颈位}
+      - {id: jazzmaster, name: Jazzmaster, pickup: SS, pickup_detail: soapbar, amp: fender_deluxe, tags: [indie, shoegaze, jazz, surf], note: 宽大皂棒，独立/盯鞋常用}
+      - {id: jaguar, name: Jaguar, pickup: SS, amp: fender_deluxe, tags: [surf, punk, indie], note: 短弦长、明亮锐利}
+      - {id: mustang, name: Mustang, pickup: SS, amp: fender_deluxe, tags: [indie, grunge, punk], note: 短弦长复古独立音色}
+
+  - id: gibson
+    name: Gibson
+    country: 美国
+    tier: pro
+    models:
+      - {id: les_paul, name: Les Paul Standard, pickup: HH, amp: marshall_jcm800, tags: [rock, blues, hard_rock, jazz], note: 桃花芯+枫木，厚实 sustain}
+      - {id: les_paul_sg, name: SG Standard, pickup: HH, amp: marshall_jcm800, tags: [hard_rock, metal, punk, blues], note: 较轻、中频凶、高把位好弹}
+      - {id: es335, name: ES-335, pickup: HH, amp: fender_deluxe, tags: [jazz, blues, rock], note: 半空心，温暖通透}
+      - {id: flying_v, name: Flying V, pickup: HH, amp: mesa_rectifier, tags: [metal, hard_rock], note: 重金属标志性造型}
+      - {id: explorer, name: Explorer, pickup: HH, amp: mesa_rectifier, tags: [metal, hard_rock], note: 厚重高增益}
+      - {id: firebird, name: Firebird, pickup: HH, amp: marshall_plexi, tags: [hard_rock, blues], note: 反向琴头，明亮侵略性}
+      - {id: melody_maker, name: Melody Maker, pickup: P90, amp: vox_ac30, tags: [punk, blues, garage], note: 双 P90 复古粗犷}
+
+  - id: epiphone
+    name: Epiphone
+    country: 美国（中国产）
+    tier: mid
+    models:
+      - {id: les_paul_std, name: Les Paul Standard, pickup: HH, amp: marshall_jcm800, tags: [rock, blues, hard_rock], note: Gibson 平替}
+      - {id: sg_std, name: SG Standard, pickup: HH, amp: marshall_jcm800, tags: [hard_rock, punk, metal], note: SG 平替}
+      - {id: casino, name: Casino, pickup: P90, amp: vox_ac30, tags: [indie, beatles, blues], note: 空心 P90，The Beatles 同款}
+      - {id: dot, name: Dot ES-335, pickup: HH, amp: fender_deluxe, tags: [jazz, blues, rock], note: 半空心性价比}
+      - {id: thunderbird, name: Thunderbird, pickup: HH, amp: mesa_rectifier, tags: [metal, hard_rock], note: 重型造型}
+
+  - id: gretsch
+    name: Gretsch
+    country: 美国
+    tier: pro
+    models:
+      - {id: g6120, name: G6120 Nashville, pickup: HH, pickup_detail: filtertron, amp: vox_ac30, tags: [country, rockabilly, jazz], note: "空心 Filter'Tron 闪亮音色"}
+      - {id: white_falcon, name: White Falcon, pickup: HH, pickup_detail: filtertron, amp: vox_ac30, tags: [jazz, rockabilly], note: 华丽旗舰}
+      - {id: streamliner, name: Streamliner Jet, pickup: HH, amp: vox_ac30, tags: [rock, country, indie], note: 性价比系列}
+      - {id: electromatic, name: Electromatic Jet, pickup: HH, amp: vox_ac30, tags: [rock, blues], note: 中端空心/实心}
+
+  - id: rickenbacker
+    name: Rickenbacker
+    country: 美国
+    tier: pro
+    models:
+      - {id: ric360, name: 360/12, pickup: SS, amp: fender_twin, tags: [jangle, indie, beatles, pop], note: 12 弦闪亮 jangle}
+      - {id: ric330, name: 330, pickup: SS, amp: fender_twin, tags: [indie, pop, alternative], note: 清亮标志性中频}
+
+  - id: guild
+    name: Guild
+    country: 美国
+    tier: mid
+    models:
+      - {id: starfire, name: Starfire IV, pickup: HH, amp: fender_deluxe, tags: [jazz, blues, indie], note: 半空心复古}
+
+  - id: danelectro
+    name: Danelectro
+    country: 美国
+    tier: budget
+    models:
+      - {id: dan59m, name: "59M NOS+", pickup: SS, pickup_detail: lipstick, amp: fender_deluxe, tags: [indie, blues, surf, garage], note: 口红拾音器复古鼻音}
+      - {id: dan_dc, name: DC59, pickup: SS, pickup_detail: lipstick, amp: fender_deluxe, tags: [indie, punk], note: 双色块造型}
+
+  - id: heritage
+    name: Heritage
+    country: 美国
+    tier: pro
+    models:
+      - {id: h150, name: H-150 Standard, pickup: HH, amp: marshall_jcm800, tags: [rock, blues], note: 原 Gibson 工厂员工品牌}
+
+  - id: collings
+    name: Collings
+    country: 美国
+    tier: boutique
+    models:
+      - {id: c360, name: 360 ST, pickup: HH, amp: fender_deluxe, tags: [jazz, blues, rock], note: 高端半空心}
+      - {id: c290, name: 290, pickup: P90, amp: vox_ac30, tags: [blues, indie], note: 双 P90 手工精品}
+
+  - id: duesenberg
+    name: Duesenberg
+    country: 德国
+    tier: pro
+    models:
+      - {id: starplayer_tv, name: Starplayer TV, pickup: HH, amp: vox_ac30, tags: [indie, jazz, pop], note: 装饰艺术风、干净温润}
+      - {id: julien, name: Julien, pickup: HH, amp: fender_deluxe, tags: [jazz, blues], note: 简约空心}
+
+  - id: eastman
+    name: Eastman
+    country: 美国（中国产）
+    tier: mid
+    models:
+      - {id: t486, name: T486, pickup: HH, amp: fender_deluxe, tags: [jazz, blues, rock], note: 高性价比半空心}
+      - {id: sb59, name: SB59, pickup: P90, amp: vox_ac30, tags: [blues, indie], note: 复古 P90}
+
+  # ---------- Fender 子品牌 ----------
+  - id: squier
+    name: Squier
+    country: 美国品牌（中国/印尼产）
+    tier: budget
+    models:
+      - {id: affinity_strat, name: Affinity Stratocaster, pickup: SSS, amp: fender_twin, tags: [clean, funk, pop, blues], note: 入门首选 Strat}
+      - {id: cv_strat, name: "Classic Vibe '60s Strat", pickup: SSS, amp: fender_twin, tags: [clean, blues, funk], note: 复古配置高性价比}
+      - {id: cv_tele, name: "Classic Vibe '50s Tele", pickup: SS, amp: fender_deluxe, tags: [country, blues, rock], note: 经典 Tele 音色}
+      - {id: contemporary_strat_hss, name: Contemporary Strat HH/HSS, pickup: HSS, amp: marshall_jcm800, tags: [rock, pop], note: 现代高性价比}
+      - {id: bullet_mustang, name: Bullet Mustang, pickup: HH, amp: fender_deluxe, tags: [indie, punk], note: 学生入门}
+      - {id: sonic_tele, name: Sonic Telecaster, pickup: SS, amp: fender_deluxe, tags: [country, rock], note: 全新入门系列}
+
+  - id: sterling
+    name: Sterling by Music Man
+    country: 美国品牌（印尼产）
+    tier: budget
+    models:
+      - {id: silo, name: Silo, pickup: HSS, amp: fender_deluxe, tags: [pop, rock, funk], note: Music Man 入门线}
+      - {id: cutlass_ct, name: Cutlass CT30HSS, pickup: HSS, amp: fender_twin, tags: [clean, funk, pop], note: 复古单线圈风格}
+      - {id: jp7, name: JP7, pickup: HH, amp: mesa_rectifier, tags: [metal, shred], note: 7 弦入门速弹}
+
+  # ---------- 日系/现代超级斯特拉特 ----------
+  - id: ibanez
+    name: Ibanez
+    country: 日本
+    tier: mid
+    models:
+      - {id: rg_standard, name: RG Standard, pickup: HSH, amp: mesa_rectifier, tags: [metal, hard_rock, shred], note: 薄琴颈高把位速弹经典}
+      - {id: jem, name: JEM (Steve Vai), pickup: HSH, amp: mesa_rectifier, tags: [shred, rock, metal], note: 签名款，猴头拨片}
+      - {id: s_series, name: S Series, pickup: HSH, amp: mesa_rectifier, tags: [metal, shred], note: 超薄琴体}
+      - {id: az, name: AZ Series, pickup: HSS, amp: fender_deluxe, tags: [fusion, funk, pop, rock], note: 现代多功能，五档音色}
+      - {id: prestige_rg, name: RG Prestige, pickup: HSH, amp: soldano_slo, tags: [metal, shred], note: 日本制造高端}
+      - {id: axion, name: Axion Label RGD, pickup: HH, amp: mesa_rectifier, tags: [metal, djent], note: 降弦重型}
+
+  - id: esp
+    name: ESP
+    country: 日本
+    tier: pro
+    models:
+      - {id: eclipse, name: Eclipse, pickup: HH, amp: mesa_rectifier, tags: [metal, hard_rock], note: Les Paul 式旗舰，Lars Ulrich 签名}
+      - {id: m_ii, name: M-II, pickup: HSH, amp: mesa_rectifier, tags: [metal, shred], note: 双摇速弹利器}
+      - {id: horizon, name: Horizon, pickup: HH, amp: mesa_rectifier, tags: [metal, progressive], note: 弧形琴体现代金属}
+      - {id: arrow, name: Arrow, pickup: HH, amp: mesa_rectifier, tags: [metal], note: V 型重型}
+      - {id: explorer_esp, name: EX Series, pickup: HH, amp: mesa_rectifier, tags: [metal, hard_rock], note: Explorer 式}
+
+  - id: ltd
+    name: LTD (ESP 子品牌)
+    country: 日本品牌（韩/印尼产）
+    tier: mid
+    models:
+      - {id: ec1000, name: EC-1000, pickup: HH, amp: mesa_rectifier, tags: [metal, hard_rock], note: 最畅销金属 LP 型，EMG/Seymour Duncan}
+      - {id: mh1000, name: MH-1000, pickup: HSH, amp: mesa_rectifier, tags: [metal, shred], note: 双摇现代金属}
+      - {id: m1000, name: M-1000, pickup: HH, amp: mesa_rectifier, tags: [metal, shred], note: 经典 Superstrat}
+      - {id: arrow_nh, name: Arrow-1000, pickup: HH, amp: mesa_rectifier, tags: [metal], note: V 型}
+      - {id: viper, name: Viper-1000, pickup: HH, amp: mesa_rectifier, tags: [metal, punk], note: SG 式}
+      - {id: ex200, name: EX-200, pickup: HH, amp: mesa_rectifier, tags: [metal], note: Explorer 入门}
+      - {id: sn1000, name: SN-1000, pickup: HSS, amp: fender_deluxe, tags: [funk, fusion, rock], note: 现代 Strat 风多功能}
+
+  - id: jackson
+    name: Jackson
+    country: 美国
+    tier: mid
+    models:
+      - {id: soloist, name: Soloist SLX, pickup: HH, amp: mesa_rectifier, tags: [metal, shred], note: 尖头速弹经典}
+      - {id: dinky, name: Dinky JS32, pickup: HSH, amp: mesa_rectifier, tags: [metal, hard_rock], note: 性价比 Superstrat}
+      - {id: rhoads, name: Rhoads RR, pickup: HH, amp: mesa_rectifier, tags: [metal], note: V 型 Randy Rhoads}
+      - {id: king_v, name: King V, pickup: HH, amp: mesa_rectifier, tags: [metal], note: 锐角 V}
+      - {id: warrior, name: Warrior WRX, pickup: HH, amp: mesa_rectifier, tags: [metal], note: 异形}
+
+  - id: charvel
+    name: Charvel
+    country: 美国
+    tier: pro
+    models:
+      - {id: socal, name: Pro-Mod So-Cal, pickup: HSS, amp: soldano_slo, tags: [rock, metal, shred], note: 80 年代 Superstrat 复兴}
+      - {id: san_dimas, name: San Dimas Style 1, pickup: HH, amp: soldano_slo, tags: [metal, hard_rock], note: 原厂 San Dimas 风格}
+      - {id: dk24, name: DK24, pickup: HSS, amp: soldano_slo, tags: [fusion, shred, rock], note: 现代多功能}
+
+  - id: schecter
+    name: Schecter
+    country: 美国（韩产）
+    tier: mid
+    models:
+      - {id: hellraiser, name: Hellraiser C-1, pickup: HH, amp: mesa_rectifier, tags: [metal, hard_rock], note: EMG 高增益旗舰}
+      - {id: c1_std, name: C-1 Standard, pickup: HH, amp: mesa_rectifier, tags: [rock, metal], note: 畅销性价比}
+      - {id: omen, name: Omen-6, pickup: HH, amp: mesa_rectifier, tags: [metal, budget], note: 入门金属}
+      - {id: nick_johnston, name: Nick Johnston Signature, pickup: HSS, amp: soldano_slo, tags: [fusion, clean, rock], note: 明亮单线圈+双线圈}
+      - {id: km7, name: KM-7 Keith Merrow, pickup: HH, amp: mesa_rectifier, tags: [djent, metal], note: 7 弦降弦}
+      - {id: apocalypse, name: Apocalypse, pickup: HH, amp: mesa_rectifier, tags: [metal], note: 极端金属}
+
+  - id: evh
+    name: EVH
+    country: 美国
+    tier: pro
+    models:
+      - {id: wolfgang, name: Wolfgang Standard, pickup: HH, amp: mesa_rectifier, tags: [hard_rock, metal, shred], note: Eddie Van Halen 签名}
+      - {id: striped, name: "Striped Series '78 Eruption", pickup: HH, amp: marshall_jcm800, tags: [hard_rock], note: 经典涂鸦复刻}
+
+  - id: kramer
+    name: Kramer
+    country: 美国
+    tier: mid
+    models:
+      - {id: baretta, name: Baretta, pickup: HS, amp: marshall_jcm800, tags: [hard_rock, shred, metal], note: 80 年代单双 Superstrat}
+      - {id: pacer, name: Pacer Classic, pickup: HH, amp: mesa_rectifier, tags: [metal, hard_rock], note: 复古 Superstrat}
+
+  - id: bc_rich
+    name: B.C. Rich
+    country: 美国
+    tier: mid
+    models:
+      - {id: warlock, name: Warlock, pickup: HH, amp: mesa_rectifier, tags: [metal], note: 异形金属标志}
+      - {id: mockingbird, name: Mockingbird, pickup: HH, amp: mesa_rectifier, tags: [metal, hard_rock], note: 尖角异形}
+
+  - id: dean
+    name: Dean
+    country: 美国
+    tier: mid
+    models:
+      - {id: ml, name: ML, pickup: HH, amp: mesa_rectifier, tags: [metal, hard_rock], note: Dimebag 标志性}
+      - {id: v, name: Dean V, pickup: HH, amp: mesa_rectifier, tags: [metal], note: V 型}
+
+  # ---------- PRS 系 ----------
+  - id: prs
+    name: PRS (Paul Reed Smith)
+    country: 美国
+    tier: pro
+    models:
+      - {id: custom24, name: Custom 24, pickup: HH, amp: mesa_mark_v, tags: [rock, fusion, blues, metal], note: 24 品双线圈全能旗舰}
+      - {id: ce24, name: CE 24, pickup: HH, amp: mesa_mark_v, tags: [rock, fusion], note: 螺栓琴颈，性价比}
+      - {id: santana, name: Santana SE, pickup: HH, amp: mesa_mark_v, tags: [rock, latin, blues], note: Santana 签名温暖音色}
+      - {id: mccarty, name: McCarty, pickup: HH, amp: marshall_jcm800, tags: [blues, rock], note: 类似 Les Paul 的厚实}
+      - {id: silver_sky, name: Silver Sky (John Mayer), pickup: SSS, amp: fender_twin, tags: [clean, pop, blues, funk], note: 现代三单 Strat 风}
+      - {id: dgt, name: DGT (David Grissom), pickup: HH, amp: mesa_mark_v, tags: [blues, rock], note: 多功能双线圈}
+      - {id: se_custom24, name: SE Custom 24, pickup: HH, amp: mesa_mark_v, tags: [rock, fusion, metal], note: 韩产高性价比}
+      - {id: se_ce, name: SE CE 24, pickup: HH, amp: mesa_mark_v, tags: [rock, pop], note: 入门 PRS}
+
+  # ---------- Strandberg / 现代无头 ----------
+  - id: strandberg
+    name: Strandberg
+    country: 瑞典
+    tier: boutique
+    models:
+      - {id: boden6, name: Boden OS 6, pickup: HH, amp: mesa_rectifier, tags: [metal, djent, progressive, fusion], note: 无头现代金属标杆}
+      - {id: boden8, name: Boden 8, pickup: HH, amp: mesa_rectifier, tags: [metal, djent], note: 8 弦降弦}
+      - {id: salen6, name: Sälen Deluxe, pickup: HH, amp: soldano_slo, tags: [fusion, progressive], note: 紧凑轻便}
+      - {id: boden_fusion, name: Boden Fusion NX, pickup: HSS, amp: soldano_slo, tags: [fusion, clean, rock], note: 多功能融合}
+      - {id: headless_7, name: Boden Standard 7, pickup: HH, amp: mesa_rectifier, tags: [metal, shred], note: 7 弦无头}
+
+  - id: aristides
+    name: Aristides
+    country: 荷兰
+    tier: boutique
+    models:
+      - {id: a060, name: 060, pickup: HH, amp: mesa_rectifier, tags: [metal, progressive], note: 合成材料无头}
+      - {id: a07x, name: 07X, pickup: HH, amp: mesa_rectifier, tags: [metal, djent], note: 7 弦}
+
+  - id: mayones
+    name: Mayones
+    country: 波兰
+    tier: boutique
+    models:
+      - {id: duvell6, name: Duvell 6, pickup: HH, amp: mesa_rectifier, tags: [metal, djent, progressive], note: 现代金属}
+      - {id: regius6, name: Regius 6, pickup: HH, amp: mesa_rectifier, tags: [metal, fusion], note: 旗舰}
+
+  - id: ormsby
+    name: Ormsby
+    country: 澳大利亚
+    tier: boutique
+    models:
+      - {id: hype7, name: Hype GTR 7, pickup: HH, amp: mesa_rectifier, tags: [metal, djent], note: 多降弦定制}
+      - {id: gtr6, name: GTR 6, pickup: HH, amp: mesa_rectifier, tags: [metal, progressive], note: 无头}
+
+  - id: kiesel
+    name: Kiesel
+    country: 美国
+    tier: boutique
+    models:
+      - {id: aries, name: Aries, pickup: HH, amp: mesa_rectifier, tags: [metal, fusion], note: 可定制}
+      - {id: dc6, name: DC6, pickup: HSH, amp: soldano_slo, tags: [fusion, shred], note: 双单双多功能}
+
+  - id: caparison
+    name: Caparison
+    country: 日本
+    tier: boutique
+    models:
+      - {id: horus, name: Horus, pickup: HH, amp: mesa_rectifier, tags: [metal, progressive], note: 高端异形}
+      - {id: dellinger, name: Dellinger, pickup: HSH, amp: soldano_slo, tags: [fusion, shred], note: 多功能}
+
+  # ---------- 现代/独立/融合 ----------
+  - id: music_man
+    name: Ernie Ball Music Man
+    country: 美国
+    tier: pro
+    models:
+      - {id: jp6, name: John Petrucci JP6, pickup: HH, amp: mesa_rectifier, tags: [progressive, metal, shred], note: 梦剧院签名}
+      - {id: majesty, name: Majesty, pickup: HH, amp: mesa_rectifier, tags: [progressive, metal], note: 24 品旗舰}
+      - {id: cutlass, name: Cutlass, pickup: SSS, amp: fender_twin, tags: [clean, funk, pop], note: 三单复古}
+      - {id: st_vincent, name: St. Vincent, pickup: HSS, amp: fender_deluxe, tags: [indie, art_pop], note: 异形独立音乐}
+      - {id: silo, name: Silhouette, pickup: HSH, amp: soldano_slo, tags: [rock, fusion], note: 多功能}
+
+  - id: suhr
+    name: Suhr
+    country: 美国
+    tier: boutique
+    models:
+      - {id: classic, name: Classic, pickup: SSS, amp: fender_twin, tags: [clean, funk, blues, fusion], note: 高端 Strat}
+      - {id: modern, name: Modern, pickup: HSH, amp: soldano_slo, tags: [rock, metal, fusion], note: 现代全能}
+      - {id: mateus_asato, name: Mateus Asato Signature, pickup: HSS, amp: fender_twin, tags: [fusion, clean, pop], note: 融合干净音色}
+
+  - id: tom_anderson
+    name: Tom Anderson
+    country: 美国
+    tier: boutique
+    models:
+      - {id: angel, name: Angel, pickup: HSS, amp: fender_twin, tags: [fusion, pop, rock], note: 高端 Strat 式}
+      - {id: drop_top, name: Drop Top, pickup: HH, amp: soldano_slo, tags: [rock, metal], note: 雕刻琴面}
+
+  - id: chapman
+    name: Chapman
+    country: 英国
+    tier: mid
+    models:
+      - {id: ml1, name: ML1 Modern, pickup: HSH, amp: soldano_slo, tags: [rock, fusion, metal], note: 英式高性价比}
+      - {id: ml3, name: ML3 BEA, pickup: HH, amp: mesa_rectifier, tags: [metal], note: 降弦}
+
+  - id: reverend
+    name: Reverend
+    country: 美国
+    tier: mid
+    models:
+      - {id: jetstream, name: Jetstream, pickup: P90, amp: fender_deluxe, tags: [indie, blues, rock], note: P90 复古现代}
+      - {id: double_agent, name: Double Agent W, pickup: P90, amp: vox_ac30, tags: [blues, indie], note: 双 P90}
+      - {id: warhawk, name: Warhawk, pickup: HSS, amp: fender_deluxe, tags: [rock, indie], note: 多功能}
+
+  - id: dangelo
+    name: D'Angelico
+    country: 美国
+    tier: mid
+    models:
+      - {id: premier_dc, name: Premier DC, pickup: HH, amp: fender_deluxe, tags: [jazz, blues, indie], note: 半空心优雅}
+      - {id: excel_dc, name: Excel DC, pickup: HH, amp: vox_ac30, tags: [jazz, rock], note: 高端半空心}
+
+  - id: yamaha
+    name: Yamaha
+    country: 日本
+    tier: mid
+    models:
+      - {id: pacifica112, name: Pacifica 112V, pickup: HSS, amp: fender_deluxe, tags: [pop, rock, blues], note: 入门神琴，做工扎实}
+      - {id: pacifica612, name: Pacifica 612VIIFM, pickup: HSS, amp: fender_twin, tags: [fusion, pop, funk], note: 中端全能}
+      - {id: revstar, name: Revstar RSP20, pickup: HH, amp: vox_ac30, tags: [rock, blues, indie], note: 现代复古双线圈}
+      - {id: sa2200, name: SA2200, pickup: HH, amp: fender_deluxe, tags: [jazz, blues], note: 半空心}
+
+  - id: cort
+    name: Cort
+    country: 韩国
+    tier: budget
+    models:
+      - {id: x300, name: X300, pickup: HSH, amp: mesa_rectifier, tags: [metal, hard_rock], note: 入门超级斯特拉特}
+      - {id: kx300, name: KX300, pickup: HH, amp: mesa_rectifier, tags: [metal, rock], note: LP 式}
+      - {id: g250, name: G250, pickup: HSS, amp: fender_deluxe, tags: [pop, rock, blues], note: 入门全能}
+
+  - id: solar
+    name: Solar Guitars
+    country: 西班牙品牌
+    tier: mid
+    models:
+      - {id: ab16, name: AB1.6 (Ola Englund), pickup: HH, amp: mesa_rectifier, tags: [metal, djent], note: 现代金属签名}
+      - {id: v16, name: V1.6, pickup: HH, amp: mesa_rectifier, tags: [metal], note: V 型}
+
+  - id: godin
+    name: Godin
+    country: 加拿大
+    tier: mid
+    models:
+      - {id: session, name: Session HT, pickup: HSS, amp: fender_twin, tags: [blues, pop, fusion], note: 加拿大做工}
+      - {id: radiator, name: Radiator, pickup: P90, amp: vox_ac30, tags: [indie, blues], note: 复古 P90}
+
+  - id: hagstrom
+    name: Hagstrom
+    country: 瑞典
+    tier: mid
+    models:
+      - {id: viking, name: Viking, pickup: HH, amp: vox_ac30, tags: [jazz, indie, rock], note: 半空心北欧音色}
+      - {id: ultra_sweede, name: Ultra Sweede, pickup: HH, amp: fender_deluxe, tags: [rock, blues], note: 复古双线圈}
