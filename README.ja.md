@@ -170,6 +170,19 @@ pip install -r requirements.txt
 > GitHub Packages は PyPI レジストリを提供していないため、Python パッケージは
 > Release 添付ファイルで配布されます。
 
+## Windows ポータブル版（Python 不要）
+
+[Releases](https://github.com/SeiaThEManTo/Guitar-ToneKit/releases) から
+`ToneKit-0.0.1b1-windows-portable.zip` をダウンロードし、展開して
+**「启动ToneKit.bat」をダブルクリック**するだけです。Python ランタイム・CPU 依存・
+Demucs モデルを同梱（展開後 約1.5–2GB）。
+
+- Windows 10/11 64bit が必要。`VCRUNTIME140.dll` が無い場合は
+  [VC++ 2015-2022 x64 ランタイム](https://aka.ms/vs/17/release/vc_redist.x64.exe) を導入；
+- NVIDIA GPU なしでも CPU 推論で動作（90 秒の音源で数分かかる場合あり）；
+- 自分でビルド：`powershell -ExecutionPolicy Bypass -File portable\build_portable.ps1`
+  （`-Cuda` で CUDA 版も可）。
+
 ## モデル配置（重要）
 
 分離には Demucs の重み（既定 `htdemucs_6s`、約 **52.4MB**）が必要です。初回分離時に
@@ -292,6 +305,20 @@ tonekit/
 - Demucs の重みは Meta/Facebook Research が独自規約で公開しており、初回実行時に
   公式源からダウンロードされます。生成音声は個人学習のみを想定しています。
 - 同梱のデモ MIDI は学習用のオリジナルの簡単なリフで、自由に利用できます。
+
+## フィードバックとサポート
+
+実際の試聴フィードバックが算法改善の鍵です。分離の混濁、音色のずれ、機器プロファイルの
+誤り、ポータブル版/モデル配置の問題、新ブランドの追加希望などをお寄せください。
+
+- **GitHub Issues（推奨・音声/スクリーンショット可）**：
+  <https://github.com/SeiaThEManTo/Guitar-ToneKit/issues>
+- **中文メール**: [351137462@qq.com](mailto:351137462@qq.com)
+- **Email（English / 日本語）**: [ut100528@gmail.com](mailto:ut100528@gmail.com)
+
+バージョン、Windows バージョン、エフェクター機種、曲/ドライ音声、ダウンロード可能な
+`recommendation.json` を添えてください。音声は算法改善のみに使用され、公開・アップロード
+されません。
 
 ## コントリビューション
 

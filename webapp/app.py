@@ -536,6 +536,23 @@ def build_ui() -> gr.Blocks:
             "顺序错了，效果会互相打架；每条推荐都附了为什么放这个位置。"
         )
 
+        with gr.Accordion("📮 反馈与支持（Bug 上报 / 品牌型号勘误 / 音色不准）", open=False):
+            gr.Markdown(
+                "**我们非常需要你的真实听感反馈！** 出现以下情况请联系我们：\n\n"
+                "- 分轨串音严重、分析结果明显不对、推荐参数与听到的差距大；\n"
+                "- 你的效果器品牌/型号不在列表，或设备块数、互斥逻辑、参数名称有误；\n"
+                "- 便携版启动失败、模型下载失败、界面报错（请附黑窗口里的红色报错截图）。\n\n"
+                "**反馈渠道：**\n\n"
+                "- GitHub Issues（推荐，可附音频/截图）："
+                "[github.com/SeiaThEManTo/Guitar-ToneKit/issues]"
+                "(https://github.com/SeiaThEManTo/Guitar-ToneKit/issues)\n"
+                "- 邮箱：[351137462@qq.com](mailto:351137462@qq.com)（中文）\n"
+                "- Email: [ut100528@gmail.com](mailto:ut100528@gmail.com)（English / 日本語）\n\n"
+                "> 邮件建议附上：软件版本号、系统版本、效果器型号、原曲/干声音频与"
+                "`recommendation.json`（页面可下载）。音频仅用于改进算法，不会公开。\n\n"
+                "**ToneKit v0.0.1-beta · 全程本地运行，音频不上传**"
+            )
+
     return demo
 
 

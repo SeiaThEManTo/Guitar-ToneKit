@@ -181,6 +181,19 @@ pip install -r requirements.txt
 > GitHub Packages no longer offers a PyPI registry, so Python packages are distributed
 > as Release assets.
 
+## Windows portable build (no Python install)
+
+Download `ToneKit-0.0.1b1-windows-portable.zip` from
+[Releases](https://github.com/SeiaThEManTo/Guitar-ToneKit/releases), unzip and
+**double-click `启动ToneKit.bat`**. The archive bundles the Python runtime, CPU
+dependencies and the Demucs model (~1.5–2 GB extracted).
+
+- Windows 10/11 x64 required; if `VCRUNTIME140.dll` is missing, install the
+  [VC++ 2015-2022 x64 runtime](https://aka.ms/vs/17/release/vc_redist.x64.exe);
+- CPU inference works without an NVIDIA GPU (a 90 s clip may take several minutes);
+- Build it yourself: `powershell -ExecutionPolicy Bypass -File portable\build_portable.ps1`
+  (add `-Cuda` for a CUDA build).
+
 ## Model deployment (important)
 
 Separation needs the Demucs weights (`htdemucs_6s`, about **52.4 MB**). They download
@@ -305,6 +318,21 @@ tonekit/
   are downloaded from official sources at first run; generated audio is for personal
   study only.
 - The included demo MIDI is an original simple riff free for learning use.
+
+## Feedback & Support
+
+Real listening feedback drives the algorithm improvements. If you encounter stem
+leakage, inaccurate tones, wrong device profiles, portable-build or model-download
+issues, or want a new brand/model added:
+
+- **GitHub Issues (preferred, audio/screenshots welcome)**:
+  <https://github.com/SeiaThEManTo/Guitar-ToneKit/issues>
+- **中文邮箱**: [351137462@qq.com](mailto:351137462@qq.com)
+- **Email (English / 日本語)**: [ut100528@gmail.com](mailto:ut100528@gmail.com)
+
+Please include the app version, Windows version, effects-unit model, the song/DI audio
+and the downloadable `recommendation.json`. Audio is used only for algorithm improvement
+and is never published or uploaded.
 
 ## Contributing
 

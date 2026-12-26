@@ -21,6 +21,10 @@ irs/*
 samples/*
 !samples/.gitkeep
 
+# Windows 便携版构建产物（脚本 portable/build_portable.ps1 入库）
+portable/cache/
+portable/dist/
+
 # Python 打包/测试缓存
 *.egg-info/
 .eggs/

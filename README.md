@@ -124,6 +124,19 @@ pip install -r requirements.txt
 > （仍需按 `requirements.txt` 安装 torch/demucs 等依赖，模型权重按下方章节部署）。
 > GitHub Packages 目前不支持 PyPI 注册表，因此 Python 包通过 Release 附件分发。
 
+## Windows 便携版（免安装 Python）
+
+不想配置 Python 环境，可直接在 [Releases](https://github.com/SeiaThEManTo/Guitar-ToneKit/releases)
+下载 `ToneKit-0.0.1b1-windows-portable.zip`：解压后**双击「启动ToneKit.bat」**即可，
+内置 Python 运行时、CPU 版依赖和 Demucs 模型（约 1.5–2GB 解压体积）。
+
+- 要求 Windows 10/11 64 位；若提示缺少 `VCRUNTIME140.dll`，安装微软
+  [VC++ 2015-2022 x64 运行库](https://aka.ms/vs/17/release/vc_redist.x64.exe)；
+- 便携版为 CPU 推理（无 NVIDIA 显卡也能用，90 秒音频可能需数分钟）；
+- 自行构建便携版：`powershell -ExecutionPolicy Bypass -File portable\build_portable.ps1`
+  （国内可加 `-PipIndex https://pypi.tuna.tsinghua.edu.cn/simple
+  -TorchIndex https://mirrors.aliyun.com/pytorch-wheels/cpu`；有 N 卡可加 `-Cuda`）。
+
 ## 模型部署（重要）
 
 分轨功能需要 Demucs 模型权重（默认 `htdemucs_6s`，约 **52.4MB**）。**首次分轨时会
@@ -250,6 +263,19 @@ tonekit/
 - Demucs 模型权重由 Facebook Research 发布，遵循其各自许可，首次运行时从官方渠道下载；
   本工具生成的音频（含分轨与处理结果）默认仅供个人学习，请勿公开传播或商用。
 - 仓库中的示例 MIDI 仅为演示用原创简单 riff，可自由用于学习。
+
+## 反馈与支持
+
+你的真实听感反馈是改进算法的关键。遇到分轨串音、音色偏差、设备档案有误、便携版/模型
+下载问题，或希望收录新品牌型号，欢迎通过以下渠道反馈：
+
+- **GitHub Issues（推荐，可附音频与截图）**：
+  <https://github.com/SeiaThEManTo/Guitar-ToneKit/issues>
+- **邮箱（中文）**：[351137462@qq.com](mailto:351137462@qq.com)
+- **Email（English / 日本語）**：[ut100528@gmail.com](mailto:ut100528@gmail.com)
+
+反馈时建议附上：软件版本号、Windows 版本、效果器型号、原曲/干声文件，以及页面可下载的
+`recommendation.json`。音频仅用于改进算法，不会被公开或上传。
 
 ## 贡献
 
