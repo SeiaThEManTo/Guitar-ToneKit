@@ -11,6 +11,10 @@ wheels/
 *.wav
 !tests/**/*.wav
 
+# Demucs 模型权重（约 52MB，通过 scripts/download_models.py 获取；
+# 权重许可以 Meta 官方模型卡为准，不随仓库分发，见 docs/MODEL_DEPLOYMENT.md）
+models/
+
 # 用户自备 IR 与吉他采样（版权归各自权利人，不入库）
 irs/*
 !irs/.gitkeep

@@ -1,5 +1,7 @@
 # ToneKit · AI 吉他分轨与效果器搭配工具
 
+**语言 / Language / 言語：** 中文（当前） · [English](README.en.md) · [日本語](README.ja.md)
+
 > 上传一首歌，AI 分出吉他轨，分析音色特征，结合你的**吉他品牌型号与拾音器布局**，
 > 推荐一套带**信号流顺序引导**的效果器链和参数，并直接渲染试听。
 >
@@ -78,7 +80,19 @@ pip install -r requirements.txt
 > 不想装 Python 也可以用项目自带的 `启动ToneKit.bat`（前提是已按上面步骤建好 `.venv`），
 > 双击后自动启动网页并打开浏览器。
 
-首次分轨会自动下载 Demucs 模型权重（约 80MB，缓存在用户目录）。
+## 模型部署（重要）
+
+分轨功能需要 Demucs 模型权重（默认 `htdemucs_6s`，约 **52.4MB**）。**首次分轨时会
+自动从 Meta 官方源下载**到用户缓存目录；国内网络或离线环境建议先用一键脚本显式部署：
+
+```powershell
+python scripts/download_models.py          # 下载并内置到项目 models/（之后可离线拷贝使用）
+python scripts/download_models.py --check  # 检查模型是否就绪
+```
+
+完整教程（手动部署、`TORCH_HOME`、离线拷贝、CUDA/CPU、ffmpeg、权重许可）见
+**[docs/MODEL_DEPLOYMENT.md](docs/MODEL_DEPLOYMENT.md)**（中/英/日三语）。
+模型权重不随本仓库分发（`models/` 已被 gitignore），许可以 Meta 官方模型卡为准。
 
 ## 使用
 
@@ -164,7 +178,12 @@ tonekit/
 │       ├── styles.yaml   # 音箱库与风格效果链模板
 │       └── hardware.yaml # 综合效果器能力档案（可按说明书校正）
 ├── webapp/app.py        # Gradio 界面
+├── scripts/
+│   └── download_models.py # 模型一键下载/内置（离线部署）
+├── docs/
+│   └── MODEL_DEPLOYMENT.md # 模型部署教程（中/英/日）
 ├── examples/            # 示例 MIDI
+├── models/              # 模型权重（脚本生成，不入库）
 ├── irs/                 # 自备 IR（不入库）
 ├── samples/             # 自备吉他采样（不入库，命名见上文）
 ├── tests/

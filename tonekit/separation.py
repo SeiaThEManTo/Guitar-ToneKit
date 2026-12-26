@@ -10,6 +10,7 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from typing import Any
 
@@ -19,11 +20,29 @@ import soundfile as sf
 from .features import load_audio, TARGET_SR
 from .media import extract_audio, is_video
 
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+# 一键下载脚本会把权重放到 models/hub/checkpoints/，
+# 存在时优先离线加载，无需联网（见 scripts/download_models.py）。
+LOCAL_TORCH_HOME = PROJECT_ROOT / "models"
+
 MODELS = {
     "htdemucs_6s": "六轨（含吉他/钢琴），默认推荐",
     "htdemucs": "四轨（吉他混在 other 中），速度快",
     "htdemucs_ft": "四轨微调版，质量略高但更慢",
 }
+
+
+def enable_local_model_dir() -> bool:
+    """若项目内置了 models/hub/checkpoints/*.th，则让 torch.hub 优先使用它。
+
+    返回是否启用了本地模型目录。必须在 ``import demucs`` 之前调用。
+    用户显式设置 TORCH_HOME 时尊重其选择（setdefault）。
+    """
+    ckpt_dir = LOCAL_TORCH_HOME / "hub" / "checkpoints"
+    if ckpt_dir.exists() and any(ckpt_dir.glob("*.th")):
+        os.environ.setdefault("TORCH_HOME", str(LOCAL_TORCH_HOME))
+        return True
+    return False
 
 
 def detect_device() -> str:
@@ -42,6 +61,7 @@ def separate_guitar(
     save_all_stems: bool = False,
 ) -> dict[str, Any]:
     """分离吉他轨并保存 WAV，返回输出文件与运行信息。"""
+    enable_local_model_dir()
     import torch
     from demucs.pretrained import get_model
     from demucs.apply import apply_model
