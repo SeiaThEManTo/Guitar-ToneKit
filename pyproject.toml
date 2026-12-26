@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tonekit"
-version = "0.1.0"
+version = "0.0.1b1"
 description = "本地 AI 吉他分轨与效果器链推荐工具（含品牌/拾音器库与信号流顺序引导）"
 readme = "README.md"
 requires-python = ">=3.10"

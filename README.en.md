@@ -74,35 +74,77 @@ references, not the default answer.
 - **Your own DI reference (most accurate comparison)** — upload your guitar's dry DI
   track (audio or video; video is extracted automatically). The same fitted parameters
   are applied to it, producing "your guitar + target rig" reference audio, kept in sync
-  with feedback tweaks. If your recording already includes the FB-100 cabinet
+  with feedback tweaks. If your recording already includes your unit's cabinet/amp
   simulation, tick "recording already includes amp/cab" to skip the software AMP/CAB and
   avoid double coloration. Note: processing the separated original stem is a secondary
-  treatment; the DI reference is the true expectation on your instrument.
+  treatment; the DI reference is the true expectation on your instrument. A generic
+  recording guide is below (the FB-100 is one worked example).
 - **CLI + web UI** — scriptable command line plus a Gradio interface with upload,
   linked brand selection, device profiles, A/B listening and JSON export.
 
-### Recording dry guitar without a DI box (VING FB-100)
+### How to record dry guitar (generic guide for any multi-effects unit / interface)
 
-The FB-100 enumerates as a **2-in/2-out USB audio interface** on most computers
-(MIDI is driver-free), but `FX REC` records the effects-chain output, so create a
-"near-dry" preset on the device first.
+Your gear may be Boss, Zoom, NUX, Line 6, Mooer, Joyo, VING or anything else — the
+workflow is identical. The goal is a clean guitar signal with **no drive, compression,
+modulation, delay or reverb coloring**, which is the most accurate input for predicting
+the tone your own rig will produce.
 
-> ⚠️ **Windows Code 10 audio error**: if "VING FB-100 Audio" shows a yellow warning
-> (Code 10, cannot start) in Device Manager, reset the unit with the pinhole reset
-> button, change the USB cable and plug directly into a PC port. If it persists, get
-> the official companion software/firmware from <http://www.musicving.com/?XZ/>
-> (the newer manual notes a Windows driver may be required) or ask support
-> (phone/WeChat 15116105851).
+**Step 1 — Build a "clean preset" on your effects unit**
 
-1. Connect USB to a computer and use free software such as Audacity; select FB-100 USB as input;
-2. Create a preset on the FB-100 (or official app): drive off/zero, cleanest AMP model,
-   **CAB bypassed/no IR** if available, flat EQ, MOD/DLY/RVB off;
-3. Plug guitar into IN; use GLOBAL input level to set peaks around −6 dBFS (no clipping);
-4. Record a familiar phrase (single notes and chords), export WAV and upload it to the
-   dry-guitar section; tick "recording already includes amp/cab";
-5. If CAB cannot be fully bypassed, the recording carries slight cabinet coloration —
-   the option above skips the software AMP/CAB so drive/EQ/spatial effects still apply
-   correctly.
+- DRV / drive / distortion: off or 0;
+- AMP: choose the cleanest clean/Tube Preamp-style model;
+- CAB: bypass / "no IR" / direct-out if possible; if it cannot be disabled, remember this
+  and tick "recording already includes amp/cab" in ToneKit;
+- EQ: all centered (0);
+- MOD / DLY / RVB: chorus, phaser, delay and reverb all off;
+- Gate may stay (low threshold) or be switched off.
+
+**Step 2 — Connect guitar to the computer (choose one)**
+
+1. **USB direct (most common)**: connect the unit via USB; most multi-effects units
+   contain a USB audio interface — select its USB input in your recording software;
+2. **Standalone audio interface**: run the unit's OUT (clean preset) or a DI box into the
+   interface's instrument/line input;
+3. **Only speaker/headphone output available**: use a 6.35 mm→3.5 mm cable into the
+   PC's Line In (avoid the mic input for a high-impedance guitar); or record via phone
+   OTG first and transfer the file.
+
+**Step 3 — Record in software (Audacity / Adobe Audition / any DAW)**
+
+1. Create a project at **44100 Hz** (matching ToneKit);
+2. Select the correct input, enable input monitoring and **wear headphones** (feedback
+   howl otherwise);
+3. Play the loudest open chord and set input peaks around **−6 dBFS** (never hit 0);
+4. Record 10–30 s: a single-note phrase plus a chord or two; redo mistakes freely;
+5. Export **WAV (PCM 16/24-bit, 44.1 kHz)**; phone video files work too and are extracted
+   automatically.
+
+**Step 4 — Compare in ToneKit**
+
+- Upload the WAV/video to section "② My dry guitar";
+- If the recording already passed through the unit's cabinet/amp simulation (CAB left on
+  in Step 1), tick "recording already includes amp/cab" so the software skips its own
+  AMP/CAB and avoids double coloration;
+- After rendering, use the feedback buttons (darker/brighter, more distortion…) to
+  converge on the target.
+
+> Why must it be dry? The AI-separated original stem already contains the song's
+> distortion, amp and reverb tails, so processing it is a second treatment; a dry DI
+> track contains only your guitar, and applying the fitted chain predicts "your guitar +
+> your unit" realistically.
+
+#### Example only: VING Flybro FB-100 (other brands work the same, menu names differ)
+
+- Over USB it appears as a **2-in/2-out interface** on most PCs (MIDI is driver-free);
+  `FX REC` records the chain output, so a clean preset (Step 1) is mandatory;
+- Adjust input level with GLOBAL → **Input Level** (−20 to +20 dB);
+- ⚠️ **Windows Code 10 audio error**: if "VING FB-100 Audio" shows a yellow warning in
+  Device Manager, reset via the pinhole button, replace the cable and plug directly into
+  a PC port. If it persists, get the companion software/firmware from
+  <http://www.musicving.com/?XZ/> (the newer manual notes a Windows driver may be
+  required) or contact support (phone/WeChat 15116105851).
+- JOYO JAM BUDDY, Boss GT-1, Zoom G1Xon, NUX MG series and others follow exactly the same
+  steps; only preset storage and USB drivers differ.
 
 > For GP-style samples: record open-string notes (or frets 0–12) for all six strings,
 > name them by MIDI note number (`40.wav`=E2, `43.wav`=G2, `45.wav`=A2, …) into `samples/`.

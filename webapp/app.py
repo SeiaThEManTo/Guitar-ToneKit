@@ -397,6 +397,23 @@ def build_ui() -> gr.Blocks:
                                           label="我的效果器（按设备块数/互斥/可调参数适配）")
                 run_btn = gr.Button("① 开始分析原曲并搭配", variant="primary")
 
+                with gr.Accordion("📖 不会录干声？点这里看通用录音教程（适用于任意效果器/声卡）", open=False):
+                    gr.Markdown(
+                        "**通用四步法（任何综合效果器都适用）**\n\n"
+                        "1. **在你的效果器上做一个「干净预设」**：驱动/失真关闭或置 0、箱头选最干净的清音模型、"
+                        "箱体 CAB 尽量旁路或选无 IR、EQ 居中、调制/延迟/混响全部关闭；\n"
+                        "2. **把吉他接到电脑**：效果器用 USB 线连接（多数型号自带声卡，在录音软件里选它的 USB 输入）；"
+                        "没有 USB 声卡的设备，可接独立声卡/DI 盒，或用效果器的耳机/线路输出进声卡；\n"
+                        "3. **用 Audacity / Adobe Audition / 任意 DAW 录音**：输入选对应通道，"
+                        "弹最响的和弦，把峰值调到约 **-6dB**（不爆音），录 10–30 秒单音+和弦；\n"
+                        "4. **导出 WAV** 后上传到下方；若录音里已含效果器的箱体模拟，勾选下面的"
+                        "「已带音箱/箱体模拟」。\n\n"
+                        "> 以 **VING FB-100** 为例（仅作参考）：USB 识别为 2 进 2 出声卡，"
+                        "`FX REC` 默认录效果链输出，所以必须按第 1 步做干净预设；若设备管理器里 "
+                        "「VING FB-100 Audio」报代码 10，需到官网装驱动/固件（详见 README 与 "
+                        "docs/MODEL_DEPLOYMENT.md）。其他品牌（Boss/Zoom/NUX/Line 6/Joyo 等）思路完全相同，"
+                        "只是菜单名称不同。"
+                    )
                 with gr.Group():
                     gr.Markdown(
                         "#### 🎸 ② 我的吉他干声（可选，但最准的对照）\n"
@@ -413,7 +430,7 @@ def build_ui() -> gr.Blocks:
                     )
                     dry_skip_cb = gr.Checkbox(
                         value=False,
-                        label="我的录音已带音箱/箱体模拟（用 FB-100 干净预设录的请勾选：跳过软件 AMP/CAB，避免二次染色）",
+                        label="我的录音已带音箱/箱体模拟（录音时效果器开了 CAB/音箱模型就勾选：跳过软件 AMP/CAB，避免二次染色）",
                     )
                     dry_btn = gr.Button("用当前参数渲染我的干声对照")
                     dry_ref_audio = gr.Audio(
