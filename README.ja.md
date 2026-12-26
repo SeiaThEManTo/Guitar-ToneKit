@@ -164,6 +164,12 @@ pip install -r requirements.txt
 > Python を使わず起動したい場合は `启动ToneKit.bat`（事前に `.venv` 作成が必要）を
 > ダブルクリックすると Web 画面が自動で開きます。
 
+> 📦 **ソースを clone せず使う場合**：[Releases](https://github.com/SeiaThEManTo/Guitar-ToneKit/releases)
+> からビルド済み wheel/sdist をダウンロードし `pip install tonekit-0.0.1b1-py3-none-any.whl`
+> （torch/demucs 等の依存は `requirements.txt` から別途必要。モデル重みは下記手順で配置）。
+> GitHub Packages は PyPI レジストリを提供していないため、Python パッケージは
+> Release 添付ファイルで配布されます。
+
 ## モデル配置（重要）
 
 分離には Demucs の重み（既定 `htdemucs_6s`、約 **52.4MB**）が必要です。初回分離時に

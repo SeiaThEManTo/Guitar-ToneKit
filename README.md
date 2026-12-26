@@ -119,6 +119,11 @@ pip install -r requirements.txt
 > 不想装 Python 也可以用项目自带的 `启动ToneKit.bat`（前提是已按上面步骤建好 `.venv`），
 > 双击后自动启动网页并打开浏览器。
 
+> 📦 **不想克隆源码？** 可在 [Releases](https://github.com/SeiaThEManTo/Guitar-ToneKit/releases)
+> 下载预构建的 wheel/sdist 后 `pip install tonekit-0.0.1b1-py3-none-any.whl`
+> （仍需按 `requirements.txt` 安装 torch/demucs 等依赖，模型权重按下方章节部署）。
+> GitHub Packages 目前不支持 PyPI 注册表，因此 Python 包通过 Release 附件分发。
+
 ## 模型部署（重要）
 
 分轨功能需要 Demucs 模型权重（默认 `htdemucs_6s`，约 **52.4MB**）。**首次分轨时会

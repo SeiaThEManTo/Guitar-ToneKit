@@ -174,6 +174,13 @@ pip install -r requirements.txt
 > Prefer double-click? `启动ToneKit.bat` starts the web app automatically (after the
 > `.venv` setup above).
 
+> 📦 **No source checkout needed?** Download the prebuilt wheel/sdist from
+> [Releases](https://github.com/SeiaThEManTo/Guitar-ToneKit/releases) and run
+> `pip install tonekit-0.0.1b1-py3-none-any.whl` (torch/demucs and other dependencies
+> from `requirements.txt` are still required; deploy model weights as described below).
+> GitHub Packages no longer offers a PyPI registry, so Python packages are distributed
+> as Release assets.
+
 ## Model deployment (important)
 
 Separation needs the Demucs weights (`htdemucs_6s`, about **52.4 MB**). They download
