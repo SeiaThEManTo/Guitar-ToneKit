@@ -59,10 +59,13 @@ if (-not (Test-Path $PyExe)) {
     Expand-Archive -Path $PyZip -DestinationPath $RuntimeDir -Force
 
     # 启用 site（embeddable 默认禁用，否则无法 import 第三方包）
+    # 并加入相对路径 ".."（项目根目录），使 tonekit 包可被导入；
+    # 相对路径随解压位置自动适配，无需硬编码绝对路径。
     $pth = Get-ChildItem $RuntimeDir -Filter "python*._pth" | Select-Object -First 1
     if ($pth) {
         $content = Get-Content $pth.FullName
         $content = $content -replace "^#\s*import site", "import site"
+        if ($content -notcontains "..") { $content += ".." }
         Set-Content -Path $pth.FullName -Value $content -Encoding ASCII
     }
 } else {
@@ -185,9 +188,29 @@ if (-not $NoZip) {
     Write-Step "压缩 ZIP（可能需要数分钟）"
     $zip = Join-Path $BuildRoot "ToneKit-$Version-windows-portable.zip"
     if (Test-Path $zip) { Remove-Item $zip -Force }
+    Add-Type -AssemblyName System.IO.Compression
     Add-Type -AssemblyName System.IO.Compression.FileSystem
-    [System.IO.Compression.ZipFile]::CreateFromDirectory(
-        $AppDir, $zip, [System.IO.Compression.CompressionLevel]::Optimal, $false)
+    # 手动写入条目：保留顶层 ToneKit/ 目录，并统一使用 ZIP 规范要求的正斜杠路径
+    # （.NET Framework 的 CreateFromDirectory 会在条目里写反斜杠，跨平台工具兼容性差）
+    $fs = [System.IO.File]::Open($zip, [System.IO.FileMode]::CreateNew)
+    $archive = New-Object System.IO.Compression.ZipArchive(
+        $fs, [System.IO.Compression.ZipArchiveMode]::Create)
+    try {
+        $files = Get-ChildItem $AppDir -Recurse -File
+        foreach ($f in $files) {
+            $rel = $f.FullName.Substring($AppDir.Length + 1).Replace('\', '/')
+            $entry = $archive.CreateEntry("ToneKit/" + $rel,
+                [System.IO.Compression.CompressionLevel]::Optimal)
+            $es = $entry.Open()
+            try {
+                $in = [System.IO.File]::OpenRead($f.FullName)
+                try { $in.CopyTo($es) } finally { $in.Close() }
+            } finally { $es.Close() }
+        }
+    } finally {
+        $archive.Dispose()
+        $fs.Close()
+    }
     $sizeMB = [math]::Round((Get-Item $zip).Length / 1MB, 1)
     Write-Host "`n便携版 ZIP：$zip ($sizeMB MB)" -ForegroundColor Green
 }
